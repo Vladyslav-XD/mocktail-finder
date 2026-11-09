@@ -2,6 +2,9 @@
 
 Append one entry per finished task: date · task · what changed · files · how verified.
 
+## 2026-11-09 · Raw App Store frames for 1.2 (Claude Code)
+- 16 PNG, 1320 × 2868, RGB without alpha, in `~/Desktop/mocktail-1.2-store/en/` and `/uk/` (`01-home` … `08-about-dark`): iPhone 17 Pro Max, Expo Go, 9:41, DEV "Everything" on, light (07, 08 dark); no code changed. Notes: 08's tip cards show "—" (no StoreKit in Expo Go); 07's name and description come from "Show an example" in both languages (Cyrillic cannot be typed into the simulator).
+
 ## 2026-10-22 · 1.2 build 8 — uploaded to TestFlight, not submitted for review (Claude Code)
 - Vlad's answers to the task-12 questions: `.env.example` deleted; CLAUDE.md updated with the proposed text (bundled catalogue, no `src/api`, no key bullet); the placeholder stays as built (`assets/recipe-placeholder.jpg` unchanged, no new file from Cowork); build number 8. Commit `071f02a`.
 - Vlad's ok in the chat ("Ок на збірку 8 … eas submit, ок на нього теж"). `npx eas-cli@latest build --platform ios --profile production --non-interactive`: **finished**, version **1.2.0**, build **8** (incremented from 7), commit `071f02a`.
