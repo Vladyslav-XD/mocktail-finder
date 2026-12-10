@@ -2,6 +2,15 @@
 
 Append one entry per finished task: date · task · what changed · files · how verified.
 
+## 2026-12-10 · Design system Stage 1, commit 4/5 — spacing and sizes (Claude Code)
+- New in `spacing.ts` → `sizes`: `cardPhoto` 180, `tabBar` 80, `listBottomInset` 100, `titleCardOverlap` 40, `splashLogo` 100 (values pinned in `tokens.test.ts`).
+- Approved visual changes: Surprise photo 380 → `recipePhoto` (300), bottom padding 110 → `listBottomInset`, step circle 24 → `stepNumber` (20), buttons 52 → `button` (48), tag chip = the tag badge of `RecipeDetailsScreen` (`tagBadge` high, `spacing.sm` sides); Add Recipe bottom padding 60 → `listBottomInset`, input padding 14 → `spacing.m`, photo buttons 10 → `spacing.s`, "Add …" buttons 14 → `spacing.sm`, step circle 28 → `stepNumber`, Save = `sizes.button` high instead of 16 of padding; tab bar bottom padding 10 → `spacing.s`.
+- **Shuffle icon (decided by screenshot):** `sizes.icon.xxl` (26). It sits in the 48 button with about 11 pt of room on each side, so the fallback `xl` (22) was not needed.
+- Outside the inventory, exact matches only, no visual change: `activeOpacity={0.8}` → `opacity.pressed` (Badge, Surprise ×4, Add Recipe Save); icon sizes 18 → `sizes.icon.m`, 20 → `sizes.icon.l` (RecipeCard, SearchBar, Surprise, Add Recipe); every `24` / `48` of the logo in `AnimatedMartiniIcon` → `sizes.logo` (the inventory named two of the five lines); Add Recipe step remove button `marginTop: 2` → `(sizes.input - sizes.tile) / 2` (it centres the 44 button on the 48 field).
+- Surprise: the first-frame header height `useState(460)` → `sizes.recipePhoto + TITLE_CARD_ESTIMATE` (92), so the first frame still matches the shorter photo. It is a layout guess that `onLayout` replaces, not a design value — listed under exceptions in commit 5.
+- Files: `src/theme/spacing.ts`, `src/theme/__tests__/tokens.test.ts`, `src/components/RecipeCard.tsx`, `Badge.tsx`, `SearchBar.tsx`, `AnimatedMartiniIcon.tsx`, `src/navigation/TabNavigator.tsx`, `src/screens/RandomScreen.tsx`, `AddRecipeScreen.tsx`, `FavouritesScreen.tsx`, `SplashScreen.tsx`, `TESTING.md` (§ 11).
+- Verified: `npx tsc --noEmit` clean; `npx jest` 161/161 in 18 suites; the spacing and size part of the verify grep returns nothing; Expo Go on the iPhone 17 simulator: splash, Home and Surprise (top and bottom) render without errors.
+
 ## 2026-12-10 · Design system Stage 1, commit 3/5 — radius and borders (Claude Code)
 - Every `borderRadius` literal → `radius.card` / `control` / `group` / `pill`; every `borderWidth: 1`, `borderTopWidth: 1`, `borderBottomWidth: 1` → `sizes.hairline`.
 - Approved visual change: Add Recipe inputs, photo buttons, remove buttons, "Add …" buttons and Save 8 → `radius.control` (12). Surprise tag chip 16 → `radius.pill` with a hairline border. Everything else keeps its look (16 = `card`, 12 = `control`, 14 = `group`, circles = `pill`; `Badge` 20 → `pill` is the same shape at its height).

@@ -15,7 +15,7 @@ export const SearchBar = ({ value, onChangeText, placeholder }: SearchBarProps) 
 
   return (
     <View style={[styles.container, { backgroundColor: colors.surface, borderColor: colors.badgeBorder }]}>
-      <SearchIcon size={20} color={colors.mainBtn} />
+      <SearchIcon size={sizes.icon.l} color={colors.mainBtn} />
       <TextInput
         style={[styles.input, { color: colors.title }]}
         value={value}
@@ -34,7 +34,7 @@ const styles = StyleSheet.create({
     borderWidth: sizes.hairline,
     borderRadius: radius.control,
     paddingHorizontal: spacing.m,
-    height: 48,
+    height: sizes.input,
   },
   input: {
     flex: 1,

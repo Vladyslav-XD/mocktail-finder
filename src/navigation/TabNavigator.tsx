@@ -12,7 +12,7 @@ import { SCREENS } from '../constants/screens';
 import { useTheme } from '../context/ThemeContext';
 import { useLanguage } from '../context/LanguageContext';
 import { HomeIcon, HeartIcon, AddRecipeIcon } from '../components/icons';
-import { sizes, type } from '../theme';
+import { sizes, spacing, type } from '../theme';
 
 const Tab = createBottomTabNavigator();
 
@@ -67,9 +67,9 @@ export const TabNavigator = () => {
           backgroundColor: colors.surface,
           borderTopWidth: sizes.hairline,
           borderTopColor: colors.badgeBorder,
-          height: 80,
-          paddingHorizontal: 20,
-          paddingBottom: 10,
+          height: sizes.tabBar,
+          paddingHorizontal: spacing.ml,
+          paddingBottom: spacing.s,
         },
         tabBarActiveTintColor: colors.brandText,
         tabBarInactiveTintColor: colors.mainBtn,

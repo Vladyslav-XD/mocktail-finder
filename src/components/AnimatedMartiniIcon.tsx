@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { View, Animated, Easing } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
-import { duration, useReduceMotion } from '../theme/motion';
+import { duration, sizes, useReduceMotion } from '../theme';
 import { useTheme } from '../context/ThemeContext';
 
 /**
@@ -70,7 +70,7 @@ const BubbleView = ({
   }, [config.phase, progress, still]);
 
   // viewBox units → points (the glass is drawn 24 pt wide for a 25-unit viewBox).
-  const unit = (24 * scaleRatio) / 25;
+  const unit = (sizes.logo * scaleRatio) / 25;
   const translateY = still
     ? 0
     : progress.interpolate({ inputRange: [0, 1], outputRange: [RISE_FROM * unit, RISE_TO * unit] });
@@ -80,7 +80,7 @@ const BubbleView = ({
 
   return (
     <Animated.View style={{ position: 'absolute', opacity, transform: [{ translateY }] }}>
-      <Svg width={24 * scaleRatio} height={48 * scaleRatio} viewBox="27 28 25 49">
+      <Svg width={sizes.logo * scaleRatio} height={sizes.logo * 2 * scaleRatio} viewBox="27 28 25 49">
         <Path d={config.path} fill={color} />
       </Svg>
     </Animated.View>
@@ -97,13 +97,13 @@ interface AnimatedMartiniIconProps {
 }
 
 export const AnimatedMartiniIcon = ({
-  size = 24,
+  size = sizes.logo,
   color,
   disablePulsing = false,
   pulseDuration = 2000,
 }: AnimatedMartiniIconProps) => {
   const logoScale = useRef(new Animated.Value(0.98)).current;
-  const scaleRatio = size / 24;
+  const scaleRatio = size / sizes.logo;
   const reduceMotion = useReduceMotion();
   const { colors } = useTheme();
   const tint = color ?? colors.onGradient;
@@ -133,15 +133,15 @@ export const AnimatedMartiniIcon = ({
   return (
     <Animated.View
       style={{
-        width: 24 * scaleRatio,
-        height: 48 * scaleRatio,
+        width: sizes.logo * scaleRatio,
+        height: sizes.logo * 2 * scaleRatio,
         alignItems: 'center',
         justifyContent: 'center',
         transform: [{ scale: logoScale }],
       }}
     >
       <View style={{ position: 'absolute', width: '100%', height: '100%' }}>
-        <Svg width={24 * scaleRatio} height={48 * scaleRatio} viewBox={LOGO_VIEWBOX}>
+        <Svg width={sizes.logo * scaleRatio} height={sizes.logo * 2 * scaleRatio} viewBox={LOGO_VIEWBOX}>
           <Path d={LOGO_GLASS_PATH} fill={tint} />
         </Svg>
       </View>

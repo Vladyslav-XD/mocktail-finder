@@ -77,17 +77,17 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: spacing.xl,
-    paddingBottom: 100,
+    paddingBottom: sizes.listBottomInset,
   },
   listContent: {
     paddingHorizontal: spacing.m,
     paddingTop: spacing.m,
-    paddingBottom: 100,
+    paddingBottom: sizes.listBottomInset,
   },
   listCount: {
     ...type.bodyS,
     marginBottom: spacing.m,
-    marginLeft: 4,
+    marginLeft: spacing.xs,
   },
   iconContainer: {
     width: sizes.emptyIconLarge,

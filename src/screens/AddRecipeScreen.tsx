@@ -294,7 +294,7 @@ export const AddRecipeScreen = () => {
               onPress={handleAddPhoto}
               accessibilityRole="button"
             >
-              <AddRecipeIcon size={18} color={colors.title} />
+              <AddRecipeIcon size={sizes.icon.m} color={colors.title} />
               <Text style={[styles.addButtonText, { color: colors.title }]}>{t('addPhoto')}</Text>
             </TouchableOpacity>
             </CoachTarget>
@@ -373,7 +373,7 @@ export const AddRecipeScreen = () => {
             style={[styles.addButton, { borderColor: colors.badgeBorder, backgroundColor: colors.surface }]}
             onPress={handleAddIngredient}
           >
-            <AddRecipeIcon size={18} color={colors.title} />
+            <AddRecipeIcon size={sizes.icon.m} color={colors.title} />
             <Text style={[styles.addButtonText, { color: colors.title }]}>{t('addIng')}</Text>
           </TouchableOpacity>
         </View>
@@ -395,7 +395,7 @@ export const AddRecipeScreen = () => {
                 multiline
               />
               <TouchableOpacity
-                style={[styles.removeButton, { borderColor: colors.badgeBorder, backgroundColor: colors.surface, marginLeft: spacing.s, marginTop: 2 }]}
+                style={[styles.removeButton, { borderColor: colors.badgeBorder, backgroundColor: colors.surface, marginLeft: spacing.s, marginTop: (sizes.input - sizes.tile) / 2 }]}
                 onPress={() => handleRemoveStep(index)}
                 accessibilityRole="button"
                 accessibilityLabel={t('a11yRemove', { name: `${t('step')} ${index + 1}` })}
@@ -408,7 +408,7 @@ export const AddRecipeScreen = () => {
             style={[styles.addButton, { borderColor: colors.badgeBorder, backgroundColor: colors.surface }]}
             onPress={handleAddStep}
           >
-            <AddRecipeIcon size={18} color={colors.title} />
+            <AddRecipeIcon size={sizes.icon.m} color={colors.title} />
             <Text style={[styles.addButtonText, { color: colors.title }]}>{t('addStep')}</Text>
           </TouchableOpacity>
         </View>
@@ -418,7 +418,7 @@ export const AddRecipeScreen = () => {
         <TouchableOpacity
           style={[styles.saveButton, { backgroundColor: colors.activeBadgeBG, opacity: saving ? 0.6 : 1 }]}
           onPress={handleSaveRecipe}
-          activeOpacity={0.8}
+          activeOpacity={opacity.pressed}
           disabled={saving}
         >
           <Text style={[styles.saveButtonText, { color: colors.onBrand }]}>
@@ -464,7 +464,7 @@ const styles = StyleSheet.create({
   scrollContent: {
     paddingHorizontal: spacing.screen,
     paddingTop: spacing.m,
-    paddingBottom: 60,
+    paddingBottom: sizes.listBottomInset,
   },
   inputGroup: {
     marginBottom: spacing.l,
@@ -476,8 +476,8 @@ const styles = StyleSheet.create({
   input: {
     borderWidth: sizes.hairline,
     borderRadius: radius.control,
-    paddingHorizontal: 14,
-    paddingVertical: 12,
+    paddingHorizontal: spacing.m,
+    paddingVertical: spacing.sm,
     ...type.body,
   },
   wrapList: {
@@ -497,8 +497,8 @@ const styles = StyleSheet.create({
   photoActionBtn: {
     borderWidth: sizes.hairline,
     borderRadius: radius.control,
-    paddingVertical: 10,
-    paddingHorizontal: 16,
+    paddingVertical: spacing.s,
+    paddingHorizontal: spacing.m,
     marginRight: spacing.s,
   },
   photoActionText: type.label,
@@ -516,8 +516,8 @@ const styles = StyleSheet.create({
     marginRight: spacing.s,
   },
   removeButton: {
-    width: 44,
-    height: 44,
+    width: sizes.tile,
+    height: sizes.tile,
     borderRadius: radius.control,
     borderWidth: sizes.hairline,
     justifyContent: 'center',
@@ -529,7 +529,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     borderWidth: sizes.hairline,
     borderRadius: radius.control,
-    paddingVertical: 14,
+    paddingVertical: spacing.sm,
     marginTop: spacing.xs,
   },
   addButtonText: {
@@ -542,22 +542,23 @@ const styles = StyleSheet.create({
     alignItems: 'flex-start',
   },
   stepCircle: {
-    width: 28,
-    height: 28,
+    width: sizes.stepNumber,
+    height: sizes.stepNumber,
     borderRadius: radius.pill,
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: spacing.m,
-    marginTop: 8,
+    marginTop: spacing.s,
   },
   stepNumber: type.pill,
   stepInput: {
     flex: 1,
-    minHeight: 48,
+    minHeight: sizes.input,
   },
   saveButton: {
     borderRadius: radius.control,
-    paddingVertical: 16,
+    height: sizes.button,
+    justifyContent: 'center',
     alignItems: 'center',
     marginTop: spacing.m,
     marginBottom: spacing.xl,

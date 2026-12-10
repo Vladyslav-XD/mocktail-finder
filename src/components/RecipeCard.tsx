@@ -67,7 +67,7 @@ const RecipeCardComponent = ({ title, subtitle, subtitleColor, imageUrl, isFavor
           activeOpacity={1}
         >
           <HeartIcon 
-            size={18} 
+            size={sizes.icon.m} 
             color={isFavorite ? colors.favoriteHeart : colors.mainBtn} 
             focused={isFavorite} 
           />
@@ -92,15 +92,15 @@ const styles = StyleSheet.create({
   },
   image: {
     width: '100%',
-    height: 180,
+    height: sizes.cardPhoto,
     resizeMode: 'cover',
   },
   favoriteButton: {
     position: 'absolute',
     top: spacing.m,
     right: spacing.m,
-    width: 36,
-    height: 36,
+    width: sizes.roundButton,
+    height: sizes.roundButton,
     borderRadius: radius.pill,
     justifyContent: 'center',
     alignItems: 'center',
@@ -114,7 +114,7 @@ const styles = StyleSheet.create({
   },
   title: {
     ...type.titleM,
-    marginBottom: 4,
+    marginBottom: spacing.xs,
   },
   subtitle: {
     ...type.bodyS,

@@ -4,7 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ShuffleIcon, HeartIcon, ShareIcon, ArrowLeftIcon } from '../components/icons';
 import { useNavigation } from '@react-navigation/native';
 import { Badge } from '../components/Badge';
-import { radius, sizes, spacing, type } from '../theme';
+import { opacity, radius, sizes, spacing, type } from '../theme';
 import { Recipe } from '../data/mockData';
 import { tagsToSubtitle } from '../utils/drinkTags';
 import { PhotoScrim } from '../components/PhotoScrim';
@@ -19,6 +19,12 @@ import { selectVisibleDrinks } from '../store/selectors';
 
 const WINDOW_WIDTH = Dimensions.get('window').width;
 
+/**
+ * First-frame guess of how much of the title card shows below the photo. Not a design
+ * value: `onLayout` replaces it with the measured header height at once.
+ */
+const TITLE_CARD_ESTIMATE = 92;
+
 /** A random drink from the list, or null when there is nothing to pick. */
 const pickFrom = (recipes: Recipe[]) => (recipes.length ? recipes[Math.floor(Math.random() * recipes.length)] : null);
 
@@ -28,7 +34,7 @@ export const RandomScreen = () => {
   const allRecipes = useSelector(selectVisibleDrinks);
   const [currentRecipe, setCurrentRecipe] = useState<Recipe | null>(() => pickFrom(allRecipes));
   const [history, setHistory] = useState<Recipe[]>([]);
-  const [headerHeight, setHeaderHeight] = useState(460);
+  const [headerHeight, setHeaderHeight] = useState(sizes.recipePhoto + TITLE_CARD_ESTIMATE);
   const navigation = useNavigation<any>();
 
   const { isFavorite, toggleFavorite } = useFavorites();
@@ -106,23 +112,23 @@ export const RandomScreen = () => {
           />
           <PhotoScrim />
           <View style={{ position: 'absolute', top: insets.top + spacing.s, left: spacing.l, right: spacing.l, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-            <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('a11yBack')} style={[styles.shuffleButton, { backgroundColor: colors.surface, shadowColor: colors.shadow }]} activeOpacity={0.8} onPress={handleBack}>
+            <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('a11yBack')} style={[styles.shuffleButton, { backgroundColor: colors.surface, shadowColor: colors.shadow }]} activeOpacity={opacity.pressed} onPress={handleBack}>
               <ArrowLeftIcon size={24} color={colors.title} />
             </TouchableOpacity>
-            <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('a11yShuffle')} style={[styles.shuffleButton, { backgroundColor: colors.activeBadgeBG, shadowColor: colors.shadow }]} activeOpacity={0.8} onPress={() => pickRandomRecipe()}>
-              <ShuffleIcon size={24} color={colors.onBrand} />
+            <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('a11yShuffle')} style={[styles.shuffleButton, { backgroundColor: colors.activeBadgeBG, shadowColor: colors.shadow }]} activeOpacity={opacity.pressed} onPress={() => pickRandomRecipe()}>
+              <ShuffleIcon size={sizes.icon.xxl} color={colors.onBrand} />
             </TouchableOpacity>
           </View>
         </View>
-        <View style={{ paddingHorizontal: 12 }}>
-          <View style={[styles.card, styles.titleCard, { backgroundColor: colors.surface, marginTop: -40, marginBottom: 0, shadowColor: colors.shadow, shadowOffset: { width: 0, height: 10 }, shadowOpacity: 0.1, shadowRadius: 15, elevation: 10 }]}>
+        <View style={{ paddingHorizontal: spacing.sm }}>
+          <View style={[styles.card, styles.titleCard, { backgroundColor: colors.surface, marginTop: -sizes.titleCardOverlap, marginBottom: 0, shadowColor: colors.shadow, shadowOffset: { width: 0, height: 10 }, shadowOpacity: 0.1, shadowRadius: 15, elevation: 10 }]}>
             <Text style={[styles.recipeTitle, { color: colors.title }]}>{shown.title}</Text>
             {!!description && (
               <Text style={[styles.recipeSubtitle, { color: colors.subtitle }]}>{description}</Text>
             )}
             <View style={styles.badgeWrapper}>
               {(tags.length > 0 ? tagLabels(tags, t) : [t('randomPick')]).map(tag => (
-                <View key={tag} style={[{ backgroundColor: colors.badgeBG, borderColor: colors.badgeBorder, paddingHorizontal: 12, paddingVertical: 6, borderRadius: radius.pill, borderWidth: sizes.hairline }]}>
+                <View key={tag} style={[styles.tag, { backgroundColor: colors.badgeBG, borderColor: colors.badgeBorder }]}>
                   <Text style={[type.label, { color: colors.badgeTitle }]}>{tag}</Text>
                 </View>
               ))}
@@ -165,15 +171,15 @@ export const RandomScreen = () => {
           </View>
           
           <View style={styles.actionRow}>
-            <TouchableOpacity style={[styles.primaryButton, { backgroundColor: colors.activeBadgeBG }]} activeOpacity={0.8} onPress={() => toggleFavorite(currentRecipe)}>
-              <HeartIcon size={20} color={colors.onBrand} focused={isFav} />
+            <TouchableOpacity style={[styles.primaryButton, { backgroundColor: colors.activeBadgeBG }]} activeOpacity={opacity.pressed} onPress={() => toggleFavorite(currentRecipe)}>
+              <HeartIcon size={sizes.icon.l} color={colors.onBrand} focused={isFav} />
               <Text style={[styles.primaryButtonText, { color: colors.onBrand }]}>
                 {isFav ? t('savedFav') : t('addFav')}
               </Text>
             </TouchableOpacity>
 
-            <TouchableOpacity style={[styles.secondaryButton, { backgroundColor: colors.surface, borderColor: colors.badgeBorder }]} activeOpacity={0.8} onPress={handleShare}>
-              <ShareIcon size={20} color={colors.title} />
+            <TouchableOpacity style={[styles.secondaryButton, { backgroundColor: colors.surface, borderColor: colors.badgeBorder }]} activeOpacity={opacity.pressed} onPress={handleShare}>
+              <ShareIcon size={sizes.icon.l} color={colors.title} />
               <Text style={[styles.secondaryButtonText, { color: colors.title }]}>{t('shareRecipe')}</Text>
             </TouchableOpacity>
           </View>
@@ -201,11 +207,11 @@ const styles = StyleSheet.create({
   },
   linkBtnText: type.label,
   scrollContent: {
-    paddingBottom: 110,
+    paddingBottom: sizes.listBottomInset,
   },
   imageContainer: {
     width: WINDOW_WIDTH,
-    height: 380,
+    height: sizes.recipePhoto,
     position: 'relative',
   },
   heroImage: {
@@ -222,8 +228,8 @@ const styles = StyleSheet.create({
     paddingTop: spacing.m,
   },
   shuffleButton: {
-    width: 48,
-    height: 48,
+    width: sizes.button,
+    height: sizes.button,
     borderRadius: radius.pill,
     justifyContent: 'center',
     alignItems: 'center',
@@ -233,7 +239,7 @@ const styles = StyleSheet.create({
     elevation: 5,
   },
   contentWrap: {
-    marginTop: -40,
+    marginTop: -sizes.titleCardOverlap,
     paddingHorizontal: spacing.l,
   },
   card: {
@@ -250,7 +256,7 @@ const styles = StyleSheet.create({
   },
   recipeTitle: {
     ...type.titleL,
-    marginBottom: 4,
+    marginBottom: spacing.xs,
   },
   recipeSubtitle: {
     ...type.bodyS,
@@ -262,6 +268,13 @@ const styles = StyleSheet.create({
     gap: spacing.s,
     marginTop: spacing.s,
   },
+  tag: {
+    height: sizes.tagBadge,
+    paddingHorizontal: spacing.sm,
+    borderRadius: radius.pill,
+    borderWidth: sizes.hairline,
+    justifyContent: 'center',
+  },
   cardSectionTitle: {
     ...type.titleS,
     marginBottom: spacing.m,
@@ -272,8 +285,8 @@ const styles = StyleSheet.create({
     marginBottom: spacing.m,
   },
   bulletDot: {
-    width: 6,
-    height: 6,
+    width: sizes.bullet,
+    height: sizes.bullet,
     borderRadius: radius.pill,
     marginRight: spacing.m,
     marginLeft: spacing.xs,
@@ -283,8 +296,8 @@ const styles = StyleSheet.create({
     marginBottom: spacing.l,
   },
   stepNumberCircle: {
-    width: 24,
-    height: 24,
+    width: sizes.stepNumber,
+    height: sizes.stepNumber,
     borderRadius: radius.pill,
     justifyContent: 'center',
     alignItems: 'center',
@@ -301,7 +314,7 @@ const styles = StyleSheet.create({
   },
   primaryButton: {
     flexDirection: 'row',
-    height: 52,
+    height: sizes.button,
     borderRadius: radius.control,
     justifyContent: 'center',
     alignItems: 'center',
@@ -313,7 +326,7 @@ const styles = StyleSheet.create({
   },
   secondaryButton: {
     flexDirection: 'row',
-    height: 52,
+    height: sizes.button,
     borderRadius: radius.control,
     justifyContent: 'center',
     alignItems: 'center',

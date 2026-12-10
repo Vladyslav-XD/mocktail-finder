@@ -1,4 +1,5 @@
 import { darkColors, lightColors } from '../colors';
+import { sizes } from '../spacing';
 
 /**
  * Design-system Stage 1: the tokens added so that no raw value is left in UI code.
@@ -20,5 +21,24 @@ describe('Stage 1 colour tokens', () => {
       expect(c.categoryTitle).toMatch(/^#[0-9A-F]{6}$/i);
       expect(c.onGradient).toBe('#FFFFFF');
     }
+  });
+});
+
+describe('Stage 1 size tokens', () => {
+  it('keeps the 1.1 measurements that had no token', () => {
+    expect(sizes.cardPhoto).toBe(180);
+    expect(sizes.tabBar).toBe(80);
+    expect(sizes.listBottomInset).toBe(100);
+    expect(sizes.titleCardOverlap).toBe(40);
+    expect(sizes.splashLogo).toBe(100);
+  });
+
+  it('a scrolling screen clears the tab bar, and the toast floats above it', () => {
+    expect(sizes.listBottomInset).toBeGreaterThan(sizes.tabBar);
+    expect(sizes.toastBottom).toBeGreaterThan(sizes.tabBar);
+  });
+
+  it('the Surprise title card overlaps less than the photo is tall', () => {
+    expect(sizes.titleCardOverlap).toBeLessThan(sizes.recipePhoto);
   });
 });

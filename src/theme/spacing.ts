@@ -41,6 +41,8 @@ export const sizes = {
   pillLock: 24,
   packCard: 160,
   recipePhoto: 300,
+  /** Photo on a `RecipeCard` in a list. */
+  cardPhoto: 180,
   appIcon: 64,
   appIconSmall: 56,
   collectionCover: 170,
@@ -55,6 +57,8 @@ export const sizes = {
   packCover: 130,
   /** Header logo (the martini glass), drawn 24 × 48. */
   logo: 24,
+  /** The same glass on the splash screen (one-off size). */
+  splashLogo: 100,
   /** Lifts the glass so its foot sits on the wordmark baseline (Sora 28/34 descender). */
   logoBaseline: 6,
   roundButton: 36,
@@ -84,6 +88,12 @@ export const sizes = {
   sheetTopGap: 110,
   /** Toast sits this far above the bottom edge (clears the tab bar). */
   toastBottom: 104,
+  /** Height of the tab bar. */
+  tabBar: 80,
+  /** Bottom padding of a scrolling screen that sits inside the tab bar. */
+  listBottomInset: 100,
+  /** Surprise: the title card is pulled up over the photo by this much. */
+  titleCardOverlap: 40,
 };
 
 /** Opacity steps. */

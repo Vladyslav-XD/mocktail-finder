@@ -4,7 +4,7 @@ import { View, StyleSheet, Animated, Easing, Dimensions } from 'react-native';
 const { width } = Dimensions.get('window');
 import { LinearGradient } from 'expo-linear-gradient';
 import { AnimatedMartiniIcon } from '../components/AnimatedMartiniIcon';
-import { lightColors } from '../theme';
+import { lightColors, sizes } from '../theme';
 
 // The splash is theme-independent and runs before the saved theme is loaded (it sits
 // outside ThemeProvider), so it reads the light palette directly, not useTheme().
@@ -145,7 +145,7 @@ export const SplashScreen = ({ ready, onFinish }: SplashScreenProps) => {
             },
           ]}
         >
-          <AnimatedMartiniIcon size={100} color={colors.onGradient} pulseDuration={LOGO_PULSE_MS} />
+          <AnimatedMartiniIcon size={sizes.splashLogo} color={colors.onGradient} pulseDuration={LOGO_PULSE_MS} />
         </Animated.View>
       </View>
     </Animated.View>
