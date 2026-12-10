@@ -1,8 +1,7 @@
 import React from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useTheme } from '../context/ThemeContext';
-import { opacity, spacing } from '../theme/spacing';
-import { type } from '../theme/typography';
+import { opacity, spacing, type } from '../theme';
 import { Pill } from './Pill';
 
 interface SectionTitleProps {

@@ -1,8 +1,7 @@
 import React from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useTheme } from '../context/ThemeContext';
-import { opacity, radius, shadows, sizes } from '../theme/spacing';
-import { type } from '../theme/typography';
+import { opacity, radius, shadows, sizes, type } from '../theme';
 
 export interface Segment<T extends string> {
   key: T;

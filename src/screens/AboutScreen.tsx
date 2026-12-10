@@ -20,9 +20,7 @@ import { PACKS } from '../data/packs';
 import { Language, LanguageSetting, resolveLanguage } from '../i18n';
 import { PRIVACY_URL, RATE_URL, SUPPORT_URL } from '../constants/links';
 import { DEV_LABELS } from '../constants/devLabels';
-import { duration } from '../theme/motion';
-import { radius, sizes, spacing } from '../theme/spacing';
-import { type } from '../theme/typography';
+import { duration, radius, sizes, spacing, type } from '../theme';
 
 /** Language names are written in their own language (README: System / English / Українська). */
 const LANGUAGE_NAMES: Record<Language, string> = { en: 'English', uk: 'Українська' };

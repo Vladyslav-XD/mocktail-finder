@@ -17,7 +17,7 @@ const BadgeComponent = ({ label, active = false, onPress }: BadgeProps) => {
       style={[
         styles.container,
         { backgroundColor: colors.badgeBG, borderColor: colors.badgeBorder },
-        active && { backgroundColor: colors.activeBadgeBG, borderColor: colors.activeBadgeBG }
+        active && { backgroundColor: colors.brand, borderColor: colors.brand }
       ]}
       onPress={onPress}
       activeOpacity={opacity.pressed}

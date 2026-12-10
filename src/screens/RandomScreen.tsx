@@ -4,7 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ShuffleIcon, HeartIcon, ShareIcon, ArrowLeftIcon } from '../components/icons';
 import { useNavigation } from '@react-navigation/native';
 import { Badge } from '../components/Badge';
-import { opacity, radius, sizes, spacing, type } from '../theme';
+import { opacity, radius, shadows, sizes, spacing, type } from '../theme';
 import { Recipe } from '../data/mockData';
 import { tagsToSubtitle } from '../utils/drinkTags';
 import { PhotoScrim } from '../components/PhotoScrim';
@@ -115,13 +115,13 @@ export const RandomScreen = () => {
             <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('a11yBack')} style={[styles.shuffleButton, { backgroundColor: colors.surface, shadowColor: colors.shadow }]} activeOpacity={opacity.pressed} onPress={handleBack}>
               <ArrowLeftIcon size={24} color={colors.title} />
             </TouchableOpacity>
-            <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('a11yShuffle')} style={[styles.shuffleButton, { backgroundColor: colors.activeBadgeBG, shadowColor: colors.shadow }]} activeOpacity={opacity.pressed} onPress={() => pickRandomRecipe()}>
+            <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('a11yShuffle')} style={[styles.shuffleButton, { backgroundColor: colors.brand, shadowColor: colors.shadow }]} activeOpacity={opacity.pressed} onPress={() => pickRandomRecipe()}>
               <ShuffleIcon size={sizes.icon.xxl} color={colors.onBrand} />
             </TouchableOpacity>
           </View>
         </View>
         <View style={{ paddingHorizontal: spacing.sm }}>
-          <View style={[styles.card, styles.titleCard, { backgroundColor: colors.surface, marginTop: -sizes.titleCardOverlap, marginBottom: 0, shadowColor: colors.shadow, shadowOffset: { width: 0, height: 10 }, shadowOpacity: 0.1, shadowRadius: 15, elevation: 10 }]}>
+          <View style={[styles.card, styles.titleCard, { backgroundColor: colors.surface, marginTop: -sizes.titleCardOverlap, marginBottom: 0, shadowColor: colors.shadow }]}>
             <Text style={[styles.recipeTitle, { color: colors.title }]}>{shown.title}</Text>
             {!!description && (
               <Text style={[styles.recipeSubtitle, { color: colors.subtitle }]}>{description}</Text>
@@ -147,7 +147,7 @@ export const RandomScreen = () => {
             <Text style={[styles.cardSectionTitle, { color: colors.title }]}>{t('ingredients')}</Text>
             {ingredientsToDisplay.map((item, index) => (
               <View key={index} style={styles.listItem}>
-                <View style={[styles.bulletDot, { backgroundColor: colors.activeBadgeBG }]} />
+                <View style={[styles.bulletDot, { backgroundColor: colors.brand }]} />
                 <Text style={[styles.listText, { color: colors.title }]}>{item}</Text>
               </View>
             ))}
@@ -162,7 +162,7 @@ export const RandomScreen = () => {
             )}
             {stepsToDisplay.map((step, index) => (
               <View key={index} style={styles.stepItem}>
-                <View style={[styles.stepNumberCircle, { backgroundColor: colors.activeBadgeBG }]}>
+                <View style={[styles.stepNumberCircle, { backgroundColor: colors.brand }]}>
                   <Text style={[styles.stepNumberText, { color: colors.onBrand }]}>{index + 1}</Text>
                 </View>
                 <Text style={[styles.listText, { color: colors.title }]}>{step}</Text>
@@ -171,7 +171,7 @@ export const RandomScreen = () => {
           </View>
           
           <View style={styles.actionRow}>
-            <TouchableOpacity style={[styles.primaryButton, { backgroundColor: colors.activeBadgeBG }]} activeOpacity={opacity.pressed} onPress={() => toggleFavorite(currentRecipe)}>
+            <TouchableOpacity style={[styles.primaryButton, { backgroundColor: colors.brand }]} activeOpacity={opacity.pressed} onPress={() => toggleFavorite(currentRecipe)}>
               <HeartIcon size={sizes.icon.l} color={colors.onBrand} focused={isFav} />
               <Text style={[styles.primaryButtonText, { color: colors.onBrand }]}>
                 {isFav ? t('savedFav') : t('addFav')}
@@ -233,10 +233,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.pill,
     justifyContent: 'center',
     alignItems: 'center',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.3,
-    shadowRadius: 6,
-    elevation: 5,
+    ...shadows.segment,
   },
   contentWrap: {
     marginTop: -sizes.titleCardOverlap,
@@ -246,10 +243,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.group,
     padding: spacing.l,
     marginBottom: spacing.l,
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.1,
-    shadowRadius: 6,
-    elevation: 4,
+    ...shadows.card,
   },
   titleCard: {
     alignItems: 'flex-start',

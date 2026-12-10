@@ -2,7 +2,7 @@ import React, { useRef, useCallback } from 'react';
 import { View, Text, StyleSheet, Animated, TouchableOpacity, Dimensions, ImageSourcePropType } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { HeartIcon } from './icons';
-import { radius, sizes, spacing, type } from '../theme';
+import { duration, radius, shadows, sizes, spacing, type } from '../theme';
 import { useTheme } from '../context/ThemeContext';
 
 interface RecipeCardProps {
@@ -28,7 +28,7 @@ const RecipeCardComponent = ({ title, subtitle, subtitleColor, imageUrl, isFavor
       opacity.setValue(0);
       Animated.timing(opacity, {
         toValue: 1,
-        duration: 400,
+        duration: duration.cardFade,
         useNativeDriver: true,
       }).start();
     }, [opacity])
@@ -68,7 +68,7 @@ const RecipeCardComponent = ({ title, subtitle, subtitleColor, imageUrl, isFavor
         >
           <HeartIcon 
             size={sizes.icon.m} 
-            color={isFavorite ? colors.favoriteHeart : colors.mainBtn} 
+            color={isFavorite ? colors.favoriteHeart : colors.textMuted} 
             focused={isFavorite} 
           />
         </TouchableOpacity>
@@ -104,10 +104,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.pill,
     justifyContent: 'center',
     alignItems: 'center',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 3,
+    ...shadows.card,
   },
   content: {
     padding: spacing.m,

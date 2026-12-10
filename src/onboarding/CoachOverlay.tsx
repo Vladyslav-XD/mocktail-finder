@@ -3,9 +3,7 @@ import { Animated, Easing, Image, StyleSheet, Text, TouchableOpacity, useWindowD
 import { useDispatch, useSelector } from 'react-redux';
 import { useTheme } from '../context/ThemeContext';
 import { useLanguage } from '../context/LanguageContext';
-import { duration, useReduceMotion } from '../theme/motion';
-import { opacity, radius, shadows, sizes, spacing } from '../theme/spacing';
-import { type } from '../theme/typography';
+import { duration, opacity, radius, shadows, sizes, spacing, type, useReduceMotion } from '../theme';
 import { Chip } from '../components/Chip';
 import { Pill } from '../components/Pill';
 import { RootState } from '../store/store';

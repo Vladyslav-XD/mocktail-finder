@@ -31,8 +31,7 @@ import { selectVisibleDrinks } from '../store/selectors';
 import type { AppDispatch } from '../store/store';
 import { toggleKey, clearPantry } from '../store/pantrySlice';
 import { clearTicked, removeItem, toggleItem } from '../store/shoppingListSlice';
-import { radius, sizes, spacing } from '../theme/spacing';
-import { type } from '../theme/typography';
+import { radius, sizes, spacing, type } from '../theme';
 import type { en } from '../i18n/en';
 import { CoachTarget, useCoachFacts } from '../onboarding/OnboardingContext';
 

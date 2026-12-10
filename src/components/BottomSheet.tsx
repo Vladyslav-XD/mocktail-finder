@@ -12,8 +12,7 @@ import {
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '../context/ThemeContext';
-import { radius, sizes, spacing } from '../theme/spacing';
-import { duration, easing, useReduceMotion } from '../theme/motion';
+import { duration, easing, radius, sizes, spacing, useReduceMotion } from '../theme';
 import { ToastOutlet } from './Toast';
 import { useOverlayOpen } from '../onboarding/OverlayContext';
 

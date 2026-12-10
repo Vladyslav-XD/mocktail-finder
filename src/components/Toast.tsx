@@ -1,9 +1,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { AccessibilityInfo, Animated, StyleSheet, Text, View } from 'react-native';
 import { useTheme } from '../context/ThemeContext';
-import { radius, shadows, sizes, spacing } from '../theme/spacing';
-import { type } from '../theme/typography';
-import { duration, easing, toastOffset, useReduceMotion } from '../theme/motion';
+import { duration, easing, radius, shadows, sizes, spacing, toastOffset, type, useReduceMotion } from '../theme';
 
 /**
  * Toasts: one short line, 200 ms in, 2 s on screen, 200 ms out (README → Motion).

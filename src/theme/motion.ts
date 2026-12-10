@@ -18,6 +18,8 @@ export const duration = {
   devLongPress: 800,
   /** Paywall price skeleton while products load. */
   priceSkeleton: 600,
+  /** Photo on a `RecipeCard` fading in when its screen gets focus. */
+  cardFade: 400,
 };
 
 /** cubic-bezier(.2,.8,.2,1) — every push, sheet and modal. */

@@ -2,6 +2,50 @@
 
 Append one entry per finished task: date · task · what changed · files · how verified.
 
+## 2026-12-10 · Design system Stage 1, commit 5/5 — shadows, motion, cleanup (Claude Code)
+- New: `shadows.card` (offset 0/2, opacity 0.1, radius 4, elevation 3) and `duration.cardFade` (400). `RecipeCard`: fade → `duration.cardFade`, favourite button → `shadows.card`. Surprise: title card and the two content cards → `shadows.card` (the title card's heavier 0/10 · 15 shadow is gone), round buttons on the photo → `shadows.segment` (approved, same as the float buttons of `RecipeDetailsScreen`). Shadow colour everywhere = `colors.shadow`.
+- Cleanup: `colors.activeBadgeBG` → `colors.brand` (8 uses) and `colors.mainBtn` → `colors.textMuted` (3 uses), same values in both themes; both keys deleted from `ThemeColors` and both palettes.
+- One import path: 31 files that imported `theme/colors`, `theme/spacing`, `theme/typography` or `theme/motion` now import from `src/theme`; the comment asked for is at the top of `src/theme/index.ts`. `ShareCard.tsx` and `ShareCardSheet.tsx` still import `theme/shareCard` (print asset, not part of the index, out of scope).
+- New test `src/__tests__/noRawValues.test.ts`: the verify grep below as a jest test with the exceptions as an allow-list, plus "no deep theme import" and "the two 1.1 keys are gone". Checked that it fails on a throwaway file with `padding: 5` and `'#fff'` (file removed). `tokens.test.ts` pins the new shadow and motion values.
+- Files: `src/theme/spacing.ts`, `motion.ts`, `colors.ts`, `index.ts`, `src/theme/__tests__/tokens.test.ts`, `src/__tests__/noRawValues.test.ts` (new), `src/components/RecipeCard.tsx`, `Badge.tsx`, `SearchBar.tsx`, `src/navigation/TabNavigator.tsx`, `src/screens/RandomScreen.tsx`, `AddRecipeScreen.tsx`, the 31 import-only files, `TESTING.md` (§ 11).
+
+**Stage 1 exceptions (raw values that stay in UI code)**
+- Zero: `minWidth: 0`, `top` / `left` / `right` / `bottom: 0`, `marginBottom: 0` (a zero is "none", not a design value).
+- `StackNavigator`: `elevation: 0`, `shadowOpacity: 0` (switch the native header shadow off).
+- `ShareCard.tsx`: scales the metrics of `theme/shareCard.ts` (print asset, out of scope).
+- Icons: their default `size` and `strokeWidth` props, and the `strokeWidth` values inside the 1.1 glyphs — the glyphs' own geometry.
+- Layout ratios and arithmetic: `flex: 1` / `flex: 2`, `aspectRatio`, `/ 2`, `* 2`, `index + 1`.
+- Surprise: `TITLE_CARD_ESTIMATE = 92`, the first-frame guess of the sticky header height that `onLayout` replaces.
+
+**1.1 colour keys still in use, for Stage 3** (uses outside `src/theme`, grep `colors.<key>`): `title` 61 (24 files), `subtitle` 52 (23 files), `badgeBorder` 18 (StackNavigator, TabNavigator, AddRecipe, RecipeDetails, Surprise, SearchBar, RecipeCard, Chip, Badge), `iconBG` 14 (12 files), `categoryTitle` 9 (About, Paywall, RecipeDetails, Home, SectionTitle, BarSummaryCard, BarStarterCard, icons), `badgeBG` 5 (RecipeDetails, Surprise, Chip, Badge, RecipeCard), `badgeTitle` 4 (RecipeDetails, Surprise, Chip, Badge), `favoriteHeart` 3 (RecipeDetails, Favourites, RecipeCard), `searchPlaceholder` 2 (AddIngredientsSheet, SearchBar), `text` 1 (Badge), `description` 0.
+
+**Verify**
+```
+$ npx tsc --noEmit
+(no output: clean)
+
+$ npx jest
+Test Suites: 19 passed, 19 total
+Tests:       169 passed, 169 total
+Snapshots:   0 total
+
+$ grep (verify)
+src/navigation/StackNavigator.tsx:21:          elevation: 0,
+src/navigation/StackNavigator.tsx:22:          shadowOpacity: 0,
+src/components/ShareCard.tsx:52:            style={{ fontSize: s(M.tags.fontSize), lineHeight: s(M.tags.lineHeight), marginTop: s(M.tags.marginTop), color: K.tags, fontWeight: '500' }}
+```
+The three grep lines are the expected exceptions. (The grep does not match the icons' default `size` / `strokeWidth` props, so they do not appear.)
+- Simulator: iPhone 17, iOS 26.5, Expo Go 54.0.7, 9:41. No red screen or Metro error. `expo start --ios` could not find the Simulator app ("Can't determine id of Simulator app"); started with `expo start -c` and opened `exp://127.0.0.1:8081` instead.
+- While editing, Fast Refresh remounted the onboarding provider with its start-up state, so the "What's new in 1.2" card came back once. After closing Expo Go and opening the project again the card and the hints stay dismissed: the saved tour state is intact (dev-only effect, no code change).
+- **Screenshots: `~/Desktop/mocktail-tokens/`** — `01`–`03` Surprise light (top, bottom, steps), `04`–`05` Surprise dark, `06`–`07` Add Recipe light (top, bottom), `08`–`09` Add Recipe dark, `10`–`11` Favourites light / dark, `12`–`13` the tab bar cropped from `10` / `11`.
+- Not pushed, no build, `app.json` untouched. `TASKS.md` has no entry for this stage, so nothing was ticked. CLAUDE.md "Current status" does not mention `design/tokens` yet — text proposed in the chat, not edited.
+
+**Open questions**
+1. Add Recipe: the step number circle (now 20) keeps `marginTop: spacing.s` as the inventory says, and sits about 6 pt above the first text line of its field (`09-add-recipe-dark-bottom.png`). At 28 it was centred on that line. `(sizes.input - sizes.stepNumber) / 2` (14) centres it again, the same way the remove button is centred. Not changed without Vlad's yes.
+2. Values outside the inventory with no token of that value, left as they are: tab bar icons `size={24}`, Surprise back arrow `size={24}` (the shuffle icon next to it is now 26), Add Recipe `XIcon size={16}`; Add Recipe Save `opacity: saving ? 0.6 : 1` (`opacity.disabled` is 0.5); `RecipeCard` `activeOpacity={0.9}`; press springs in `RecipeCard` and `TabNavigator` (`toValue` 0.8 / 0.85, `speed` 40, `bounciness` 8 / 12); `PhotoScrim` height `insets.top + 56`; splash timings (`MIN_VISIBLE_MS` 2200, `FADE_OUT_MS` 400, `LOGO_IN_MS` 500, `GRADIENT_SWEEP_MS` 1300, `LOGO_PULSE_MS` 800) and its opacity and scale steps; `AnimatedMartiniIcon` `pulseDuration = 2000` and scale 0.98 ↔ 1.04. Snap to a token, add a token, or keep as exceptions?
+3. `colors.description` has no use left. Delete it in Stage 3 with the other 1.1 keys?
+4. Surprise with five or six tags: the sticky photo + title card take a little over half the screen (it was more with the 380 photo). Design call for a later stage.
+
 ## 2026-12-10 · Design system Stage 1, commit 4/5 — spacing and sizes (Claude Code)
 - New in `spacing.ts` → `sizes`: `cardPhoto` 180, `tabBar` 80, `listBottomInset` 100, `titleCardOverlap` 40, `splashLogo` 100 (values pinned in `tokens.test.ts`).
 - Approved visual changes: Surprise photo 380 → `recipePhoto` (300), bottom padding 110 → `listBottomInset`, step circle 24 → `stepNumber` (20), buttons 52 → `button` (48), tag chip = the tag badge of `RecipeDetailsScreen` (`tagBadge` high, `spacing.sm` sides); Add Recipe bottom padding 60 → `listBottomInset`, input padding 14 → `spacing.m`, photo buttons 10 → `spacing.s`, "Add …" buttons 14 → `spacing.sm`, step circle 28 → `stepNumber`, Save = `sizes.button` high instead of 16 of padding; tab bar bottom padding 10 → `spacing.s`.

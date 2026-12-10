@@ -2,7 +2,7 @@ import React, { forwardRef } from 'react';
 import { Image, ImageSourcePropType, StyleSheet, Text, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import Svg, { Path } from 'react-native-svg';
-import { fonts } from '../theme/typography';
+import { fonts } from '../theme';
 import { shareCardCanvas as C, shareCardColors as K, shareCardMetrics as M } from '../theme/shareCard';
 import { LOGO_GLASS_PATH, LOGO_VIEWBOX } from './AnimatedMartiniIcon';
 import { APP_STORE_URL } from '../utils/recipeText';

@@ -1,9 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { ActivityIndicator, Animated, Easing, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useTheme } from '../context/ThemeContext';
-import { duration, useReduceMotion } from '../theme/motion';
-import { opacity, radius, sizes, spacing } from '../theme/spacing';
-import { type } from '../theme/typography';
+import { duration, opacity, radius, sizes, spacing, type, useReduceMotion } from '../theme';
 import { TIP_ICONS } from './icons/barIcons';
 
 export type TipKind = keyof typeof TIP_ICONS;

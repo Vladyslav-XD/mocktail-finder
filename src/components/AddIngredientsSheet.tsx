@@ -3,8 +3,7 @@ import { ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 
 import { useDispatch, useSelector } from 'react-redux';
 import { useTheme } from '../context/ThemeContext';
 import { useLanguage } from '../context/LanguageContext';
-import { opacity, radius, sizes, spacing } from '../theme/spacing';
-import { type } from '../theme/typography';
+import { opacity, radius, sizes, spacing, type } from '../theme';
 import { INGREDIENT_GROUPS } from '../data/ingredients';
 import { RootState } from '../store/store';
 import { selectVisibleDrinks } from '../store/selectors';

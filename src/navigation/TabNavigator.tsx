@@ -72,7 +72,7 @@ export const TabNavigator = () => {
           paddingBottom: spacing.s,
         },
         tabBarActiveTintColor: colors.brandText,
-        tabBarInactiveTintColor: colors.mainBtn,
+        tabBarInactiveTintColor: colors.textMuted,
         tabBarLabelStyle: type.caption,
       }}
     >

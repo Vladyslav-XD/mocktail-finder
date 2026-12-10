@@ -3,8 +3,7 @@ import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Alert, Image, use
 import { RouteProp, useNavigation, useRoute } from '@react-navigation/native';
 import { useDispatch, useSelector } from 'react-redux';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { opacity, radius, shadows, sizes, spacing } from '../theme/spacing';
-import { type } from '../theme/typography';
+import { opacity, radius, shadows, sizes, spacing, type } from '../theme';
 import { Recipe } from '../data/mockData';
 import { HeartIcon, ShareIcon, ArrowLeftIcon, LockIcon, ListIcon } from '../components/icons';
 import { SCREENS } from '../constants/screens';

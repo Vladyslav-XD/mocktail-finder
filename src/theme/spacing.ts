@@ -108,4 +108,6 @@ export const opacity = {
 export const shadows = {
   toast: { shadowOffset: { width: 0, height: 8 }, shadowOpacity: 0.18, shadowRadius: 24, elevation: 6 },
   segment: { shadowOffset: { width: 0, height: 1 }, shadowOpacity: 0.14, shadowRadius: 3, elevation: 1 },
+  /** Raised cards and the round favourite button on a recipe card. */
+  card: { shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.1, shadowRadius: 4, elevation: 3 },
 };

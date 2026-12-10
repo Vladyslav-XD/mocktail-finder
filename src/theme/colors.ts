@@ -4,22 +4,20 @@
  *
  * The first block keeps the 1.1 names the existing screens use. The second block is
  * the handoff's vocabulary: the 1.1 tokens the app had not named yet, then the ones
- * new in 1.2. Where both blocks hold the same value (brand = activeBadgeBG) the 1.1
- * name goes away as each screen is rebuilt.
+ * new in 1.2. `activeBadgeBG` (= brand) and `mainBtn` (= textMuted) went away in Stage 1;
+ * the other 1.1 names go as each screen is rebuilt (Stage 3).
  */
 export type ThemeColors = {
   categoryTitle: string;
   badgeBG: string;
   badgeTitle: string;
   badgeBorder: string;
-  activeBadgeBG: string;
   favoriteHeart: string;
   description: string;
   text: string;
   title: string;
   subtitle: string;
   searchPlaceholder: string;
-  mainBtn: string;
   background: string;
   iconBG: string;
   surface: string;
@@ -73,7 +71,6 @@ export const lightColors: ThemeColors = {
   badgeBG: '#ffffff',
   badgeTitle: '#364153',
   badgeBorder: '#E5E7EB',
-  activeBadgeBG: '#009689',
   favoriteHeart: '#FB2C36',
 
   description: '#F0FDFA',
@@ -82,7 +79,6 @@ export const lightColors: ThemeColors = {
   subtitle: '#6A7282',
 
   searchPlaceholder: 'rgba(10, 10, 10, 0.5)',
-  mainBtn: '#99A1AF',
 
   background: '#ffffff',
   iconBG: '#F3F4F6',
@@ -124,7 +120,6 @@ export const darkColors: ThemeColors = {
   badgeBG: '#1F2937',
   badgeTitle: '#E5E7EB',
   badgeBorder: '#374151',
-  activeBadgeBG: '#14B8A6',
   favoriteHeart: '#FB2C36',
 
   description: '#111827',
@@ -133,7 +128,6 @@ export const darkColors: ThemeColors = {
   subtitle: '#9CA3AF',
 
   searchPlaceholder: 'rgba(255, 255, 255, 0.5)',
-  mainBtn: '#9CA3AF',
 
   background: '#111827',
   iconBG: '#374151',

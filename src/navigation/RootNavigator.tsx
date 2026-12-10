@@ -4,7 +4,7 @@ import { TabNavigator } from './TabNavigator';
 import { AboutScreen } from '../screens/AboutScreen';
 import { PaywallScreen } from '../screens/PaywallScreen';
 import { SCREENS } from '../constants/screens';
-import { duration, easing } from '../theme/motion';
+import { duration, easing } from '../theme';
 
 const Stack = createStackNavigator();
 

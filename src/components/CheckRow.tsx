@@ -2,8 +2,7 @@ import React, { useRef } from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import Swipeable from 'react-native-gesture-handler/Swipeable';
 import { useTheme } from '../context/ThemeContext';
-import { opacity, radius, sizes, spacing } from '../theme/spacing';
-import { type } from '../theme/typography';
+import { opacity, radius, sizes, spacing, type } from '../theme';
 import { CheckIcon } from './icons';
 
 interface CheckRowProps {

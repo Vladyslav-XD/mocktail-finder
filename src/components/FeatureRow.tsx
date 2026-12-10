@@ -1,8 +1,7 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { useTheme } from '../context/ThemeContext';
-import { radius, sizes, spacing } from '../theme/spacing';
-import { type } from '../theme/typography';
+import { radius, sizes, spacing, type } from '../theme';
 
 interface FeatureRowProps {
   /** Draws the icon in the colour it is given. */

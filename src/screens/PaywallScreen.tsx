@@ -11,9 +11,7 @@ import type { PaywallFeature } from '../purchases/usePaywall';
 import { FeatureRow } from '../components/FeatureRow';
 import { XIcon } from '../components/icons';
 import { BulletListIcon, GlassIcon, ImageIcon, UsersIcon } from '../components/icons/barIcons';
-import { opacity, radius, sizes, spacing } from '../theme/spacing';
-import { type } from '../theme/typography';
-import { duration } from '../theme/motion';
+import { duration, opacity, radius, sizes, spacing, type } from '../theme';
 import { PRIVACY_URL } from '../constants/links';
 
 type ParamList = { Paywall: { feature?: PaywallFeature } | undefined };

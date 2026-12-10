@@ -15,7 +15,7 @@ export const SearchBar = ({ value, onChangeText, placeholder }: SearchBarProps) 
 
   return (
     <View style={[styles.container, { backgroundColor: colors.surface, borderColor: colors.badgeBorder }]}>
-      <SearchIcon size={sizes.icon.l} color={colors.mainBtn} />
+      <SearchIcon size={sizes.icon.l} color={colors.textMuted} />
       <TextInput
         style={[styles.input, { color: colors.title }]}
         value={value}

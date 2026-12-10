@@ -1,5 +1,6 @@
 import { darkColors, lightColors } from '../colors';
-import { sizes } from '../spacing';
+import { duration } from '../motion';
+import { shadows, sizes } from '../spacing';
 
 /**
  * Design-system Stage 1: the tokens added so that no raw value is left in UI code.
@@ -40,5 +41,19 @@ describe('Stage 1 size tokens', () => {
 
   it('the Surprise title card overlaps less than the photo is tall', () => {
     expect(sizes.titleCardOverlap).toBeLessThan(sizes.recipePhoto);
+  });
+});
+
+describe('Stage 1 shadow and motion tokens', () => {
+  it('shadows.card is the 1.1 favourite-button shadow', () => {
+    expect(shadows.card).toEqual({ shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.1, shadowRadius: 4, elevation: 3 });
+  });
+
+  it('no shadow preset carries a colour: it comes from colors.shadow', () => {
+    for (const preset of Object.values(shadows)) expect(preset).not.toHaveProperty('shadowColor');
+  });
+
+  it('the card photo fades in over 400 ms', () => {
+    expect(duration.cardFade).toBe(400);
   });
 });

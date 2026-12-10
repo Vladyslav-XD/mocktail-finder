@@ -1,8 +1,7 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { useTheme } from '../context/ThemeContext';
-import { radius, sizes, spacing } from '../theme/spacing';
-import { type } from '../theme/typography';
+import { radius, sizes, spacing, type } from '../theme';
 
 /** Small brand pill next to a title or in a coach bubble: "New", "Pro". */
 export const Pill = ({ label }: { label: string }) => {

@@ -1,6 +1,6 @@
 import React, { createContext, useState, useContext, useCallback, useMemo } from 'react';
 import { useColorScheme } from 'react-native';
-import { lightColors, darkColors, ThemeColors } from '../theme/colors';
+import { darkColors, lightColors, ThemeColors } from '../theme';
 import { loadJson, saveJson, STORAGE_KEYS } from '../storage/storage';
 
 type ThemeType = 'light' | 'dark';

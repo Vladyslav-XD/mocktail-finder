@@ -382,7 +382,7 @@ export const AddRecipeScreen = () => {
           <Text style={[styles.label, { color: colors.title }]}>{t('prepSteps')}</Text>
           {steps.map((step, index) => (
             <View key={index} style={styles.stepRow}>
-              <View style={[styles.stepCircle, { backgroundColor: colors.activeBadgeBG }]}>
+              <View style={[styles.stepCircle, { backgroundColor: colors.brand }]}>
                 <Text style={[styles.stepNumber, { color: colors.onBrand }]}>{index + 1}</Text>
               </View>
               <TextInput
@@ -416,7 +416,7 @@ export const AddRecipeScreen = () => {
         <Text style={[type.caption, styles.help, { color: colors.subtitle }]}>{t('arHelp')}</Text>
 
         <TouchableOpacity
-          style={[styles.saveButton, { backgroundColor: colors.activeBadgeBG, opacity: saving ? 0.6 : 1 }]}
+          style={[styles.saveButton, { backgroundColor: colors.brand, opacity: saving ? 0.6 : 1 }]}
           onPress={handleSaveRecipe}
           activeOpacity={opacity.pressed}
           disabled={saving}
