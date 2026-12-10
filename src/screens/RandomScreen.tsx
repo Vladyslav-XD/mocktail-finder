@@ -4,7 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ShuffleIcon, HeartIcon, ShareIcon, ArrowLeftIcon } from '../components/icons';
 import { useNavigation } from '@react-navigation/native';
 import { Badge } from '../components/Badge';
-import { spacing, type } from '../theme';
+import { radius, sizes, spacing, type } from '../theme';
 import { Recipe } from '../data/mockData';
 import { tagsToSubtitle } from '../utils/drinkTags';
 import { PhotoScrim } from '../components/PhotoScrim';
@@ -122,7 +122,7 @@ export const RandomScreen = () => {
             )}
             <View style={styles.badgeWrapper}>
               {(tags.length > 0 ? tagLabels(tags, t) : [t('randomPick')]).map(tag => (
-                <View key={tag} style={[{ backgroundColor: colors.badgeBG, borderColor: colors.badgeBorder, paddingHorizontal: 12, paddingVertical: 6, borderRadius: 16 }]}>
+                <View key={tag} style={[{ backgroundColor: colors.badgeBG, borderColor: colors.badgeBorder, paddingHorizontal: 12, paddingVertical: 6, borderRadius: radius.pill, borderWidth: sizes.hairline }]}>
                   <Text style={[type.label, { color: colors.badgeTitle }]}>{tag}</Text>
                 </View>
               ))}
@@ -224,7 +224,7 @@ const styles = StyleSheet.create({
   shuffleButton: {
     width: 48,
     height: 48,
-    borderRadius: 24,
+    borderRadius: radius.pill,
     justifyContent: 'center',
     alignItems: 'center',
     shadowOffset: { width: 0, height: 4 },
@@ -237,7 +237,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.l,
   },
   card: {
-    borderRadius: 14,
+    borderRadius: radius.group,
     padding: spacing.l,
     marginBottom: spacing.l,
     shadowOffset: { width: 0, height: 4 },
@@ -274,7 +274,7 @@ const styles = StyleSheet.create({
   bulletDot: {
     width: 6,
     height: 6,
-    borderRadius: 3,
+    borderRadius: radius.pill,
     marginRight: spacing.m,
     marginLeft: spacing.xs,
   },
@@ -285,7 +285,7 @@ const styles = StyleSheet.create({
   stepNumberCircle: {
     width: 24,
     height: 24,
-    borderRadius: 12,
+    borderRadius: radius.pill,
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: spacing.m,
@@ -302,7 +302,7 @@ const styles = StyleSheet.create({
   primaryButton: {
     flexDirection: 'row',
     height: 52,
-    borderRadius: 12,
+    borderRadius: radius.control,
     justifyContent: 'center',
     alignItems: 'center',
     marginBottom: spacing.m,
@@ -314,10 +314,10 @@ const styles = StyleSheet.create({
   secondaryButton: {
     flexDirection: 'row',
     height: 52,
-    borderRadius: 12,
+    borderRadius: radius.control,
     justifyContent: 'center',
     alignItems: 'center',
-    borderWidth: 1,
+    borderWidth: sizes.hairline,
   },
   secondaryButtonText: {
     ...type.button,

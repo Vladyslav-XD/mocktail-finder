@@ -9,7 +9,7 @@ import { useTheme } from '../context/ThemeContext';
 import { useLanguage } from '../context/LanguageContext';
 import { useToast } from '../components/Toast';
 import { CoachTarget, useCoachFacts } from '../onboarding/OnboardingContext';
-import { opacity, sizes, spacing, type } from '../theme';
+import { opacity, radius, sizes, spacing, type } from '../theme';
 import { SparklesIcon } from '../components/icons/barIcons';
 import { AddRecipeIcon, XIcon } from '../components/icons';
 import { SCREENS } from '../constants/screens';
@@ -474,8 +474,8 @@ const styles = StyleSheet.create({
     marginBottom: spacing.s,
   },
   input: {
-    borderWidth: 1,
-    borderRadius: 8,
+    borderWidth: sizes.hairline,
+    borderRadius: radius.control,
     paddingHorizontal: 14,
     paddingVertical: 12,
     ...type.body,
@@ -487,16 +487,16 @@ const styles = StyleSheet.create({
   photoPreview: {
     width: '100%',
     aspectRatio: 16 / 9,
-    borderRadius: 12,
-    borderWidth: 1,
+    borderRadius: radius.control,
+    borderWidth: sizes.hairline,
   },
   photoActions: {
     flexDirection: 'row',
     marginTop: spacing.s,
   },
   photoActionBtn: {
-    borderWidth: 1,
-    borderRadius: 8,
+    borderWidth: sizes.hairline,
+    borderRadius: radius.control,
     paddingVertical: 10,
     paddingHorizontal: 16,
     marginRight: spacing.s,
@@ -518,8 +518,8 @@ const styles = StyleSheet.create({
   removeButton: {
     width: 44,
     height: 44,
-    borderRadius: 8,
-    borderWidth: 1,
+    borderRadius: radius.control,
+    borderWidth: sizes.hairline,
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -527,8 +527,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    borderWidth: 1,
-    borderRadius: 8,
+    borderWidth: sizes.hairline,
+    borderRadius: radius.control,
     paddingVertical: 14,
     marginTop: spacing.xs,
   },
@@ -544,7 +544,7 @@ const styles = StyleSheet.create({
   stepCircle: {
     width: 28,
     height: 28,
-    borderRadius: 14,
+    borderRadius: radius.pill,
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: spacing.m,
@@ -556,7 +556,7 @@ const styles = StyleSheet.create({
     minHeight: 48,
   },
   saveButton: {
-    borderRadius: 8,
+    borderRadius: radius.control,
     paddingVertical: 16,
     alignItems: 'center',
     marginTop: spacing.m,

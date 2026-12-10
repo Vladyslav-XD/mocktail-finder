@@ -1,6 +1,6 @@
 import React from 'react';
 import { TouchableOpacity, Text, StyleSheet } from 'react-native';
-import { spacing, type } from '../theme';
+import { radius, sizes, spacing, type } from '../theme';
 import { useTheme } from '../context/ThemeContext';
 
 interface BadgeProps {
@@ -35,8 +35,8 @@ export const Badge = React.memo(BadgeComponent);
 
 const styles = StyleSheet.create({
   container: {
-    borderWidth: 1,
-    borderRadius: 20,
+    borderWidth: sizes.hairline,
+    borderRadius: radius.pill,
     paddingVertical: 8,
     paddingHorizontal: 16,
     alignSelf: 'flex-start',

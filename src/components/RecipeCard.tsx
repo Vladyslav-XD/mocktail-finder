@@ -2,7 +2,7 @@ import React, { useRef, useCallback } from 'react';
 import { View, Text, StyleSheet, Animated, TouchableOpacity, Dimensions, ImageSourcePropType } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { HeartIcon } from './icons';
-import { spacing, type } from '../theme';
+import { radius, sizes, spacing, type } from '../theme';
 import { useTheme } from '../context/ThemeContext';
 
 interface RecipeCardProps {
@@ -85,10 +85,10 @@ export const RecipeCard = React.memo(RecipeCardComponent);
 
 const styles = StyleSheet.create({
   container: {
-    borderRadius: 16,
+    borderRadius: radius.card,
     overflow: 'hidden',
     marginBottom: spacing.l,
-    borderWidth: 1,
+    borderWidth: sizes.hairline,
   },
   image: {
     width: '100%',
@@ -101,7 +101,7 @@ const styles = StyleSheet.create({
     right: spacing.m,
     width: 36,
     height: 36,
-    borderRadius: 18,
+    borderRadius: radius.pill,
     justifyContent: 'center',
     alignItems: 'center',
     shadowOffset: { width: 0, height: 2 },

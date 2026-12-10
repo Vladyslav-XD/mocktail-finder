@@ -2,6 +2,12 @@
 
 Append one entry per finished task: date · task · what changed · files · how verified.
 
+## 2026-12-10 · Design system Stage 1, commit 3/5 — radius and borders (Claude Code)
+- Every `borderRadius` literal → `radius.card` / `control` / `group` / `pill`; every `borderWidth: 1`, `borderTopWidth: 1`, `borderBottomWidth: 1` → `sizes.hairline`.
+- Approved visual change: Add Recipe inputs, photo buttons, remove buttons, "Add …" buttons and Save 8 → `radius.control` (12). Surprise tag chip 16 → `radius.pill` with a hairline border. Everything else keeps its look (16 = `card`, 12 = `control`, 14 = `group`, circles = `pill`; `Badge` 20 → `pill` is the same shape at its height).
+- Files: `src/components/RecipeCard.tsx`, `Badge.tsx`, `SearchBar.tsx`, `src/navigation/TabNavigator.tsx`, `StackNavigator.tsx`, `src/screens/RandomScreen.tsx`, `AddRecipeScreen.tsx`, `TESTING.md` (§ 11).
+- Verified: `npx tsc --noEmit` clean; `npx jest` 158/158 in 18 suites; the radius and border part of the verify grep returns nothing.
+
 ## 2026-12-10 · Design system Stage 1, commit 2/5 — type (Claude Code)
 - Every `fontSize` / `fontWeight` / `lineHeight` literal in UI code is now a `type.*` style. Approved visual changes: Surprise title 22 bold → `titleL` (24/30/700), subtitle 15 → `bodyS`, section titles 17/700 → `titleS` (16/22/600), list text 15 → `body` (16), step number 13 bold → `pill` (11/14/600), "Back" link 15 → `label`; Add Recipe labels 14/600 → `label` (14/18/500), photo buttons 15 → `label`, "Add …" buttons 16/500 → `button` (600), step number 14 bold → `pill`, Save 16 bold → `button`; stack header title bold → `titleS` (the header is hidden on every screen today).
 - No size change, only a line height added by the token: `RecipeCard` title (`titleM`), `Badge` (`label`), `SearchBar` and the Add Recipe fields (`body`), tab labels (`caption`), Favourites count (`bodyS`). `RecipeCard` subtitle `minHeight` = `type.bodyS.lineHeight`.

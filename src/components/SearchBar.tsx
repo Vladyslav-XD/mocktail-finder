@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, TextInput, StyleSheet } from 'react-native';
 import { SearchIcon } from './icons';
-import { spacing, type } from '../theme';
+import { radius, sizes, spacing, type } from '../theme';
 import { useTheme } from '../context/ThemeContext';
 
 interface SearchBarProps {
@@ -31,8 +31,8 @@ const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
     alignItems: 'center',
-    borderWidth: 1,
-    borderRadius: 12,
+    borderWidth: sizes.hairline,
+    borderRadius: radius.control,
     paddingHorizontal: spacing.m,
     height: 48,
   },
