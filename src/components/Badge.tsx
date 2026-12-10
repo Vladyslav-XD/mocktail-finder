@@ -1,6 +1,6 @@
 import React from 'react';
 import { TouchableOpacity, Text, StyleSheet } from 'react-native';
-import { spacing } from '../theme/spacing';
+import { spacing, type } from '../theme';
 import { useTheme } from '../context/ThemeContext';
 
 interface BadgeProps {
@@ -43,8 +43,5 @@ const styles = StyleSheet.create({
     marginRight: spacing.s,
     marginBottom: spacing.s,
   },
-  label: {
-    fontSize: 14,
-    fontWeight: '500',
-  },
+  label: type.label,
 });

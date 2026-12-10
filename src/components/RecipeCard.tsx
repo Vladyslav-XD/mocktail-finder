@@ -2,7 +2,7 @@ import React, { useRef, useCallback } from 'react';
 import { View, Text, StyleSheet, Animated, TouchableOpacity, Dimensions, ImageSourcePropType } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { HeartIcon } from './icons';
-import { spacing } from '../theme/spacing';
+import { spacing, type } from '../theme';
 import { useTheme } from '../context/ThemeContext';
 
 interface RecipeCardProps {
@@ -113,14 +113,12 @@ const styles = StyleSheet.create({
     padding: spacing.m,
   },
   title: {
-    fontSize: 18,
-    fontWeight: '700',
+    ...type.titleM,
     marginBottom: 4,
   },
   subtitle: {
-    fontSize: 14,
-    lineHeight: 18,
+    ...type.bodyS,
     // Keeps the card height stable while a subtitle is still loading.
-    minHeight: 18,
+    minHeight: type.bodyS.lineHeight,
   },
 });

@@ -6,8 +6,7 @@ import { StackNavigationProp } from '@react-navigation/stack';
 import { HeartIcon } from '../components/icons';
 import { RecipeCard } from '../components/RecipeCard';
 import { recipeImageSource } from '../utils/recipeImage';
-import { radius, sizes, spacing } from '../theme/spacing';
-import { type } from '../theme/typography';
+import { radius, sizes, spacing, type } from '../theme';
 import { Header } from '../components/Header';
 import { SCREENS } from '../constants/screens';
 import { useFavorites } from '../context/FavoritesContext';
@@ -86,7 +85,7 @@ const styles = StyleSheet.create({
     paddingBottom: 100,
   },
   listCount: {
-    fontSize: 14,
+    ...type.bodyS,
     marginBottom: spacing.m,
     marginLeft: 4,
   },

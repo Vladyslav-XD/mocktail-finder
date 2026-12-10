@@ -6,6 +6,7 @@ import { RandomScreen } from '../screens/RandomScreen';
 import { AddRecipeScreen } from '../screens/AddRecipeScreen';
 import { SCREENS } from '../constants/screens';
 import { useTheme } from '../context/ThemeContext';
+import { type } from '../theme';
 
 const Stack = createStackNavigator();
 
@@ -23,9 +24,7 @@ export const StackNavigator = () => {
           borderBottomColor: colors.badgeBorder,
         },
         headerTintColor: colors.title,
-        headerTitleStyle: {
-          fontWeight: 'bold',
-        },
+        headerTitleStyle: type.titleS,
       }}
     >
       <Stack.Screen

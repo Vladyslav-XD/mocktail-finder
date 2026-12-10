@@ -9,7 +9,7 @@ import { useTheme } from '../context/ThemeContext';
 import { useLanguage } from '../context/LanguageContext';
 import { useToast } from '../components/Toast';
 import { CoachTarget, useCoachFacts } from '../onboarding/OnboardingContext';
-import { opacity, sizes, spacing } from '../theme/spacing';
+import { opacity, sizes, spacing, type } from '../theme';
 import { SparklesIcon } from '../components/icons/barIcons';
 import { AddRecipeIcon, XIcon } from '../components/icons';
 import { SCREENS } from '../constants/screens';
@@ -17,7 +17,6 @@ import { ALL_TAGS, DrinkTag, tagsToSubtitle } from '../utils/drinkTags';
 import { pickRecipePhoto, takeRecipePhoto, persistRecipePhoto, deleteRecipePhoto, isRecipePhoto, resolveImageUri } from '../utils/recipePhotos';
 import { splitInstructions } from '../utils/recipeText';
 import { exampleRecipe } from '../utils/recipeExample';
-import { type } from '../theme/typography';
 import { useFavorites } from '../context/FavoritesContext';
 import { Recipe } from '../data/mockData';
 
@@ -471,8 +470,7 @@ const styles = StyleSheet.create({
     marginBottom: spacing.l,
   },
   label: {
-    fontSize: 14,
-    fontWeight: '600',
+    ...type.label,
     marginBottom: spacing.s,
   },
   input: {
@@ -480,7 +478,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     paddingHorizontal: 14,
     paddingVertical: 12,
-    fontSize: 16,
+    ...type.body,
   },
   wrapList: {
     flexDirection: 'row',
@@ -503,10 +501,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     marginRight: spacing.s,
   },
-  photoActionText: {
-    fontSize: 15,
-    fontWeight: '500',
-  },
+  photoActionText: type.label,
   ingredientRow: {
     flexDirection: 'row',
     marginBottom: spacing.s,
@@ -538,8 +533,7 @@ const styles = StyleSheet.create({
     marginTop: spacing.xs,
   },
   addButtonText: {
-    fontSize: 16,
-    fontWeight: '500',
+    ...type.button,
     marginLeft: spacing.s,
   },
   stepRow: {
@@ -556,10 +550,7 @@ const styles = StyleSheet.create({
     marginRight: spacing.m,
     marginTop: 8,
   },
-  stepNumber: {
-    fontSize: 14,
-    fontWeight: 'bold',
-  },
+  stepNumber: type.pill,
   stepInput: {
     flex: 1,
     minHeight: 48,
@@ -571,8 +562,5 @@ const styles = StyleSheet.create({
     marginTop: spacing.m,
     marginBottom: spacing.xl,
   },
-  saveButtonText: {
-    fontSize: 16,
-    fontWeight: 'bold',
-  },
+  saveButtonText: type.button,
 });

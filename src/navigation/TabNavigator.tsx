@@ -12,6 +12,7 @@ import { SCREENS } from '../constants/screens';
 import { useTheme } from '../context/ThemeContext';
 import { useLanguage } from '../context/LanguageContext';
 import { HomeIcon, HeartIcon, AddRecipeIcon } from '../components/icons';
+import { type } from '../theme';
 
 const Tab = createBottomTabNavigator();
 
@@ -72,10 +73,7 @@ export const TabNavigator = () => {
         },
         tabBarActiveTintColor: colors.brandText,
         tabBarInactiveTintColor: colors.mainBtn,
-        tabBarLabelStyle: {
-          fontSize: 12,
-          fontWeight: '500',
-        }
+        tabBarLabelStyle: type.caption,
       }}
     >
       <Tab.Screen

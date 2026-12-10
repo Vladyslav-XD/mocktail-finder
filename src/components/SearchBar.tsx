@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, TextInput, StyleSheet } from 'react-native';
 import { SearchIcon } from './icons';
-import { spacing } from '../theme/spacing';
+import { spacing, type } from '../theme';
 import { useTheme } from '../context/ThemeContext';
 
 interface SearchBarProps {
@@ -39,6 +39,6 @@ const styles = StyleSheet.create({
   input: {
     flex: 1,
     marginLeft: spacing.m,
-    fontSize: 16,
+    ...type.body,
   },
 });

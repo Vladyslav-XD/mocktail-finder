@@ -4,7 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ShuffleIcon, HeartIcon, ShareIcon, ArrowLeftIcon } from '../components/icons';
 import { useNavigation } from '@react-navigation/native';
 import { Badge } from '../components/Badge';
-import { spacing } from '../theme/spacing';
+import { spacing, type } from '../theme';
 import { Recipe } from '../data/mockData';
 import { tagsToSubtitle } from '../utils/drinkTags';
 import { PhotoScrim } from '../components/PhotoScrim';
@@ -123,7 +123,7 @@ export const RandomScreen = () => {
             <View style={styles.badgeWrapper}>
               {(tags.length > 0 ? tagLabels(tags, t) : [t('randomPick')]).map(tag => (
                 <View key={tag} style={[{ backgroundColor: colors.badgeBG, borderColor: colors.badgeBorder, paddingHorizontal: 12, paddingVertical: 6, borderRadius: 16 }]}>
-                  <Text style={[{ color: colors.badgeTitle, fontWeight: '500' }]}>{tag}</Text>
+                  <Text style={[type.label, { color: colors.badgeTitle }]}>{tag}</Text>
                 </View>
               ))}
             </View>
@@ -192,18 +192,14 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   errorText: {
-    fontSize: 16,
+    ...type.body,
     textAlign: 'center',
-    lineHeight: 22,
   },
   linkBtn: {
     marginTop: spacing.m,
     padding: spacing.s,
   },
-  linkBtnText: {
-    fontSize: 15,
-    fontWeight: '500',
-  },
+  linkBtnText: type.label,
   scrollContent: {
     paddingBottom: 110,
   },
@@ -253,12 +249,11 @@ const styles = StyleSheet.create({
     alignItems: 'flex-start',
   },
   recipeTitle: {
-    fontSize: 22,
-    fontWeight: 'bold',
+    ...type.titleL,
     marginBottom: 4,
   },
   recipeSubtitle: {
-    fontSize: 15,
+    ...type.bodyS,
     marginBottom: spacing.m,
   },
   badgeWrapper: {
@@ -268,8 +263,7 @@ const styles = StyleSheet.create({
     marginTop: spacing.s,
   },
   cardSectionTitle: {
-    fontSize: 17,
-    fontWeight: '700',
+    ...type.titleS,
     marginBottom: spacing.m,
   },
   listItem: {
@@ -296,13 +290,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginRight: spacing.m,
   },
-  stepNumberText: {
-    fontSize: 13,
-    fontWeight: 'bold',
-  },
+  stepNumberText: type.pill,
   listText: {
-    fontSize: 15,
-    lineHeight: 22,
+    ...type.body,
     flex: 1,
   },
   actionRow: {
@@ -318,8 +308,7 @@ const styles = StyleSheet.create({
     marginBottom: spacing.m,
   },
   primaryButtonText: {
-    fontSize: 16,
-    fontWeight: '600',
+    ...type.button,
     marginLeft: spacing.s,
   },
   secondaryButton: {
@@ -331,8 +320,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
   },
   secondaryButtonText: {
-    fontSize: 16,
-    fontWeight: '600',
+    ...type.button,
     marginLeft: spacing.s,
   },
 });
