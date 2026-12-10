@@ -2,6 +2,16 @@
 
 Append one entry per finished task: date · task · what changed · files · how verified.
 
+## 2026-12-10 · Design system Stage 1, commit 1/5 — colours (Claude Code)
+- Branch `design/tokens` off `release/1.2` (`3db6707`); not pushed. Mode A (snap to the existing 1.2 scale).
+- New in `colors.ts` (both themes, same values): `splashGradient`, `splashBubbles`, `photoBackdrop`.
+- Icons (`icons/index.tsx`, 24 icons; `barIcons.tsx` `outline`): `color` has no hex default any more; left out, the icon reads the theme (`textMuted`; `ShareIcon` → `categoryTitle`; `MartiniIcon`, `ArrowLeftIcon`, `DotsIcon`, `MoonIcon`, `SunIcon` → `onGradient`). `MoonIcon`/`SunIcon` were not in the inventory (default `'white'`, both unused); same pattern. `AnimatedMartiniIcon` default → `onGradient`.
+- `StackNavigator` read the static light palette; now `useTheme()`, header background `colors.background`.
+- `PhotoScrim` → `[colors.scrim, 'transparent']`. `SplashScreen` → `lightColors.splashGradient` / `splashBubbles` / `onGradient` (read directly: the splash sits outside `ThemeProvider`).
+- Surprise: `#ffffff` → `colors.onBrand`, `#000` → `colors.shadow`, tag chip colours → `badgeBG` / `badgeBorder` / `badgeTitle` (its type, radius, border and size follow in commits 2–4). Add Recipe: `colors.onBrand`, `colors.photoBackdrop`. `RecipeCard`: `colors.shadow`.
+- Files: `src/theme/colors.ts`, `src/theme/__tests__/tokens.test.ts` (new), `src/components/icons/index.tsx`, `src/components/icons/barIcons.tsx`, `src/components/AnimatedMartiniIcon.tsx`, `src/components/PhotoScrim.tsx`, `src/components/RecipeCard.tsx`, `src/navigation/StackNavigator.tsx`, `src/screens/SplashScreen.tsx`, `src/screens/RandomScreen.tsx`, `src/screens/AddRecipeScreen.tsx`, `TESTING.md` (§ 11).
+- Verified: `npx tsc --noEmit` clean; `npx jest` 158/158 in 18 suites; no hex or `rgba(` left outside `src/theme` (grep).
+
 ## 2026-11-09 · Raw App Store frames for 1.2 (Claude Code)
 - 16 PNG, 1320 × 2868, RGB without alpha, in `~/Desktop/mocktail-1.2-store/en/` and `/uk/` (`01-home` … `08-about-dark`): iPhone 17 Pro Max, Expo Go, 9:41, DEV "Everything" on, light (07, 08 dark); no code changed. Notes: 08's tip cards show "—" (no StoreKit in Expo Go); 07's name and description come from "Show an example" in both languages (Cyrillic cannot be typed into the simulator).
 

@@ -270,7 +270,7 @@ export const AddRecipeScreen = () => {
           </View>
           {photoPreviewUri ? (
             <View>
-              <Image source={{ uri: photoPreviewUri }} style={[styles.photoPreview, { borderColor: colors.badgeBorder }]} />
+              <Image source={{ uri: photoPreviewUri }} style={[styles.photoPreview, { borderColor: colors.badgeBorder, backgroundColor: colors.photoBackdrop }]} />
               <View style={styles.photoActions}>
                 <TouchableOpacity
                   style={[styles.photoActionBtn, { borderColor: colors.badgeBorder, backgroundColor: colors.surface }]}
@@ -384,7 +384,7 @@ export const AddRecipeScreen = () => {
           {steps.map((step, index) => (
             <View key={index} style={styles.stepRow}>
               <View style={[styles.stepCircle, { backgroundColor: colors.activeBadgeBG }]}>
-                <Text style={styles.stepNumber}>{index + 1}</Text>
+                <Text style={[styles.stepNumber, { color: colors.onBrand }]}>{index + 1}</Text>
               </View>
               <TextInput
                 style={[styles.input, styles.stepInput, fieldStyle]}
@@ -422,7 +422,7 @@ export const AddRecipeScreen = () => {
           activeOpacity={0.8}
           disabled={saving}
         >
-          <Text style={styles.saveButtonText}>
+          <Text style={[styles.saveButtonText, { color: colors.onBrand }]}>
             {saving ? t('saving') : editing ? t('saveChanges') : t('save')}
           </Text>
         </TouchableOpacity>
@@ -491,7 +491,6 @@ const styles = StyleSheet.create({
     aspectRatio: 16 / 9,
     borderRadius: 12,
     borderWidth: 1,
-    backgroundColor: '#0B0F14',
   },
   photoActions: {
     flexDirection: 'row',
@@ -558,7 +557,6 @@ const styles = StyleSheet.create({
     marginTop: 8,
   },
   stepNumber: {
-    color: '#ffffff',
     fontSize: 14,
     fontWeight: 'bold',
   },
@@ -574,7 +572,6 @@ const styles = StyleSheet.create({
     marginBottom: spacing.xl,
   },
   saveButtonText: {
-    color: '#ffffff',
     fontSize: 16,
     fontWeight: 'bold',
   },

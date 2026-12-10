@@ -60,6 +60,12 @@ export type ThemeColors = {
   unlockedPillText: string;
   /** Price skeleton inside a filled brand button while products load. */
   skeletonOnBrand: string;
+  /** Splash background, top-left → bottom-right. The same in both themes: the splash runs before the theme loads. */
+  splashGradient: readonly [string, string, string];
+  /** The light sheen that sweeps over the splash gradient. The same in both themes. */
+  splashBubbles: readonly [string, string, string];
+  /** Dark well behind a photo preview. The same in both themes. */
+  photoBackdrop: string;
 };
 
 export const lightColors: ThemeColors = {
@@ -108,6 +114,9 @@ export const lightColors: ThemeColors = {
   unlockedPillBg: '#FFFFFF',
   unlockedPillText: '#009689',
   skeletonOnBrand: 'rgba(255, 255, 255, 0.38)',
+  splashGradient: ['#00BBA7', '#0092B8', '#007A9A'],
+  splashBubbles: ['#4DF0E0', '#00C8F2', '#00E8C6'],
+  photoBackdrop: '#0B0F14',
 };
 
 export const darkColors: ThemeColors = {
@@ -156,6 +165,9 @@ export const darkColors: ThemeColors = {
   unlockedPillBg: '#FFFFFF',
   unlockedPillText: '#009689',
   skeletonOnBrand: 'rgba(255, 255, 255, 0.38)',
+  splashGradient: ['#00BBA7', '#0092B8', '#007A9A'],
+  splashBubbles: ['#4DF0E0', '#00C8F2', '#00E8C6'],
+  photoBackdrop: '#0B0F14',
 };
 
 export const colors = lightColors;

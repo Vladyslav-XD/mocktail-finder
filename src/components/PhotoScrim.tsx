@@ -1,6 +1,7 @@
 import React from 'react';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useTheme } from '../context/ThemeContext';
 
 /**
  * A short dark fade over the top of a hero photo. The status bar is always light
@@ -9,9 +10,10 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
  */
 export const PhotoScrim = () => {
   const insets = useSafeAreaInsets();
+  const { colors } = useTheme();
   return (
     <LinearGradient
-      colors={['rgba(0,0,0,0.45)', 'rgba(0,0,0,0)']}
+      colors={[colors.scrim, 'transparent']}
       style={{ position: 'absolute', top: 0, left: 0, right: 0, height: insets.top + 56 }}
       pointerEvents="none"
     />

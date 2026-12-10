@@ -106,24 +106,24 @@ export const RandomScreen = () => {
           />
           <PhotoScrim />
           <View style={{ position: 'absolute', top: insets.top + spacing.s, left: spacing.l, right: spacing.l, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-            <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('a11yBack')} style={[styles.shuffleButton, { backgroundColor: colors.surface }]} activeOpacity={0.8} onPress={handleBack}>
+            <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('a11yBack')} style={[styles.shuffleButton, { backgroundColor: colors.surface, shadowColor: colors.shadow }]} activeOpacity={0.8} onPress={handleBack}>
               <ArrowLeftIcon size={24} color={colors.title} />
             </TouchableOpacity>
-            <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('a11yShuffle')} style={[styles.shuffleButton, { backgroundColor: colors.activeBadgeBG }]} activeOpacity={0.8} onPress={() => pickRandomRecipe()}>
-              <ShuffleIcon size={24} color="#ffffff" />
+            <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('a11yShuffle')} style={[styles.shuffleButton, { backgroundColor: colors.activeBadgeBG, shadowColor: colors.shadow }]} activeOpacity={0.8} onPress={() => pickRandomRecipe()}>
+              <ShuffleIcon size={24} color={colors.onBrand} />
             </TouchableOpacity>
           </View>
         </View>
         <View style={{ paddingHorizontal: 12 }}>
-          <View style={[styles.card, styles.titleCard, { backgroundColor: colors.surface, marginTop: -40, marginBottom: 0, shadowColor: '#000', shadowOffset: { width: 0, height: 10 }, shadowOpacity: 0.1, shadowRadius: 15, elevation: 10 }]}>
+          <View style={[styles.card, styles.titleCard, { backgroundColor: colors.surface, marginTop: -40, marginBottom: 0, shadowColor: colors.shadow, shadowOffset: { width: 0, height: 10 }, shadowOpacity: 0.1, shadowRadius: 15, elevation: 10 }]}>
             <Text style={[styles.recipeTitle, { color: colors.title }]}>{shown.title}</Text>
             {!!description && (
               <Text style={[styles.recipeSubtitle, { color: colors.subtitle }]}>{description}</Text>
             )}
             <View style={styles.badgeWrapper}>
               {(tags.length > 0 ? tagLabels(tags, t) : [t('randomPick')]).map(tag => (
-                <View key={tag} style={[{ backgroundColor: `${colors.activeBadgeBG}15`, paddingHorizontal: 12, paddingVertical: 6, borderRadius: 16 }]}>
-                  <Text style={[{ color: colors.brandText, fontWeight: '500' }]}>{tag}</Text>
+                <View key={tag} style={[{ backgroundColor: colors.badgeBG, borderColor: colors.badgeBorder, paddingHorizontal: 12, paddingVertical: 6, borderRadius: 16 }]}>
+                  <Text style={[{ color: colors.badgeTitle, fontWeight: '500' }]}>{tag}</Text>
                 </View>
               ))}
             </View>
@@ -137,7 +137,7 @@ export const RandomScreen = () => {
         contentContainerStyle={[styles.scrollContent, { paddingTop: headerHeight + spacing.l }]}
       >
         <View style={{ paddingHorizontal: spacing.l }}>
-          <View style={[styles.card, { backgroundColor: colors.surface }]}>
+          <View style={[styles.card, { backgroundColor: colors.surface, shadowColor: colors.shadow }]}>
             <Text style={[styles.cardSectionTitle, { color: colors.title }]}>{t('ingredients')}</Text>
             {ingredientsToDisplay.map((item, index) => (
               <View key={index} style={styles.listItem}>
@@ -149,7 +149,7 @@ export const RandomScreen = () => {
               <Text style={[styles.listText, { color: colors.subtitle }]}>{t('noIngredients')}</Text>
             )}
           </View>
-          <View style={[styles.card, { backgroundColor: colors.surface }]}>
+          <View style={[styles.card, { backgroundColor: colors.surface, shadowColor: colors.shadow }]}>
             <Text style={[styles.cardSectionTitle, { color: colors.title }]}>{t('steps')}</Text>
             {stepsToDisplay.length === 0 && (
               <Text style={[styles.listText, { color: colors.subtitle }]}>{t('noSteps')}</Text>
@@ -157,7 +157,7 @@ export const RandomScreen = () => {
             {stepsToDisplay.map((step, index) => (
               <View key={index} style={styles.stepItem}>
                 <View style={[styles.stepNumberCircle, { backgroundColor: colors.activeBadgeBG }]}>
-                  <Text style={styles.stepNumberText}>{index + 1}</Text>
+                  <Text style={[styles.stepNumberText, { color: colors.onBrand }]}>{index + 1}</Text>
                 </View>
                 <Text style={[styles.listText, { color: colors.title }]}>{step}</Text>
               </View>
@@ -166,8 +166,8 @@ export const RandomScreen = () => {
           
           <View style={styles.actionRow}>
             <TouchableOpacity style={[styles.primaryButton, { backgroundColor: colors.activeBadgeBG }]} activeOpacity={0.8} onPress={() => toggleFavorite(currentRecipe)}>
-              <HeartIcon size={20} color="#ffffff" focused={isFav} />
-              <Text style={styles.primaryButtonText}>
+              <HeartIcon size={20} color={colors.onBrand} focused={isFav} />
+              <Text style={[styles.primaryButtonText, { color: colors.onBrand }]}>
                 {isFav ? t('savedFav') : t('addFav')}
               </Text>
             </TouchableOpacity>
@@ -231,7 +231,6 @@ const styles = StyleSheet.create({
     borderRadius: 24,
     justifyContent: 'center',
     alignItems: 'center',
-    shadowColor: '#000',
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.3,
     shadowRadius: 6,
@@ -245,7 +244,6 @@ const styles = StyleSheet.create({
     borderRadius: 14,
     padding: spacing.l,
     marginBottom: spacing.l,
-    shadowColor: '#000',
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.1,
     shadowRadius: 6,
@@ -299,7 +297,6 @@ const styles = StyleSheet.create({
     marginRight: spacing.m,
   },
   stepNumberText: {
-    color: '#ffffff',
     fontSize: 13,
     fontWeight: 'bold',
   },
@@ -321,7 +318,6 @@ const styles = StyleSheet.create({
     marginBottom: spacing.m,
   },
   primaryButtonText: {
-    color: '#ffffff',
     fontSize: 16,
     fontWeight: '600',
     marginLeft: spacing.s,

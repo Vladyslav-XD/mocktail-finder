@@ -1,16 +1,21 @@
 import * as React from 'react';
 import Svg, { Path } from 'react-native-svg';
 import type { IconProps } from './index';
+import { useTheme } from '../../context/ThemeContext';
 
 /** Outline icons from the 1.2 prototype (24 × 24, stroke 2, round caps). */
 const outline = (paths: string[]) =>
-  ({ size = 20, color = '#99A1AF', strokeWidth = 2, ...props }: IconProps) => (
-    <Svg width={size} height={size} viewBox="0 0 24 24" fill="none" {...props}>
-      {paths.map(d => (
-        <Path key={d} d={d} stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" />
-      ))}
-    </Svg>
-  );
+  ({ size = 20, color, strokeWidth = 2, ...props }: IconProps) => {
+    const { colors } = useTheme();
+    const tint = color ?? colors.textMuted;
+    return (
+      <Svg width={size} height={size} viewBox="0 0 24 24" fill="none" {...props}>
+        {paths.map(d => (
+          <Path key={d} d={d} stroke={tint} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" />
+        ))}
+      </Svg>
+    );
+  };
 
 /** The My Bar tab and the paywall's "What can I make": a stemmed glass. */
 export const GlassIcon = outline(['M8 22h8M12 11v11M19 3l-7 8-7-8Z', 'M7.5 6h9']);

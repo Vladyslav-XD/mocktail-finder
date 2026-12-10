@@ -58,7 +58,7 @@ const RecipeCardComponent = ({ title, subtitle, subtitleColor, imageUrl, isFavor
         source={imageUrl}
         style={[styles.image, { opacity }]} 
       />
-      <Animated.View style={[styles.favoriteButton, { backgroundColor: colors.badgeBG, transform: [{ scale: favScale }] }]}>
+      <Animated.View style={[styles.favoriteButton, { backgroundColor: colors.badgeBG, shadowColor: colors.shadow, transform: [{ scale: favScale }] }]}>
         <TouchableOpacity 
           style={{ flex: 1, width: '100%', height: '100%', justifyContent: 'center', alignItems: 'center' }} 
           onPress={onFavoritePress} 
@@ -104,7 +104,6 @@ const styles = StyleSheet.create({
     borderRadius: 18,
     justifyContent: 'center',
     alignItems: 'center',
-    shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,

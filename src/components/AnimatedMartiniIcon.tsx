@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { View, Animated, Easing } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 import { duration, useReduceMotion } from '../theme/motion';
+import { useTheme } from '../context/ThemeContext';
 
 /**
  * Bubbles from the 1.2 handoff (prototype `mfbubble`): each rises from 9 to −6 viewBox
@@ -88,6 +89,7 @@ const BubbleView = ({
 
 interface AnimatedMartiniIconProps {
   size?: number;
+  /** Left out, the logo is drawn in `colors.onGradient`. */
   color?: string;
   disablePulsing?: boolean;
   /** Duration of one direction of the breathing pulse (ms). Default 2000 = a 4 s breath. */
@@ -96,13 +98,15 @@ interface AnimatedMartiniIconProps {
 
 export const AnimatedMartiniIcon = ({
   size = 24,
-  color = '#FFFFFF',
+  color,
   disablePulsing = false,
   pulseDuration = 2000,
 }: AnimatedMartiniIconProps) => {
   const logoScale = useRef(new Animated.Value(0.98)).current;
   const scaleRatio = size / 24;
   const reduceMotion = useReduceMotion();
+  const { colors } = useTheme();
+  const tint = color ?? colors.onGradient;
 
   useEffect(() => {
     if (disablePulsing || reduceMotion) return;
@@ -138,12 +142,12 @@ export const AnimatedMartiniIcon = ({
     >
       <View style={{ position: 'absolute', width: '100%', height: '100%' }}>
         <Svg width={24 * scaleRatio} height={48 * scaleRatio} viewBox={LOGO_VIEWBOX}>
-          <Path d={LOGO_GLASS_PATH} fill={color} />
+          <Path d={LOGO_GLASS_PATH} fill={tint} />
         </Svg>
       </View>
 
       {BUBBLES.map((b) => (
-        <BubbleView key={b.id} config={b} color={color} scaleRatio={scaleRatio} still={reduceMotion} />
+        <BubbleView key={b.id} config={b} color={tint} scaleRatio={scaleRatio} still={reduceMotion} />
       ))}
     </Animated.View>
   );

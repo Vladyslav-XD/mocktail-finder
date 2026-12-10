@@ -5,16 +5,18 @@ import { RecipeDetailsScreen } from '../screens/RecipeDetailsScreen';
 import { RandomScreen } from '../screens/RandomScreen';
 import { AddRecipeScreen } from '../screens/AddRecipeScreen';
 import { SCREENS } from '../constants/screens';
-import { colors } from '../theme/colors';
+import { useTheme } from '../context/ThemeContext';
 
 const Stack = createStackNavigator();
 
 export const StackNavigator = () => {
+  const { colors } = useTheme();
+
   return (
     <Stack.Navigator
       screenOptions={{
         headerStyle: {
-          backgroundColor: '#ffffff',
+          backgroundColor: colors.background,
           elevation: 0,
           shadowOpacity: 0,
           borderBottomWidth: 1,
