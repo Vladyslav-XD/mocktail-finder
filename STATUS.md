@@ -2,6 +2,17 @@
 
 Append one entry per finished task: date · task · what changed · files · how verified.
 
+## 2026-12-14 · 1.2 is live — release closed (Claude Code)
+- **1.2.0 (build 8) released on the App Store on 12 November 2026:** https://apps.apple.com/app/id6811610325
+- Facts and where they came from: Vlad confirmed on 14 Dec that 1.2 is live and that App Store Connect shows build 8. The date is from the public App Store page (Version 1.2 — 12 Nov 2026; the same page shows 24 Sep for 1.1, which matches the 1.1 entry below), read on 14 Dec with Vlad's ok and confirmed by him; it was not read from App Store Connect → History.
+- Build 8 = EAS build `2cb664c3-…`, commit `071f02a` — the same commit in the build 8 entry below and in `eas build:list` (no later build exists). After `071f02a` the branch changed only `CLAUDE.md`, `STATUS.md` and `TASKS.md`, so the code on `main` equals the released build.
+- Annotated tag `v1.2.0` on `071f02a` ("1.2.0 (build 8) - App Store release"), pushed. GitHub Release v1.2.0 from that tag with the submitted English What's New (Cowork's variant B; the store page shows the same text; "•" written as "-" so GitHub renders a list): https://github.com/Vladyslav-XD/mocktail-finder/releases/tag/v1.2.0
+- `TASKS.md`: tasks 10, 11 and 12 ticked — the whole 1.2 queue (tasks 0–12) is closed. What shipped: Pro (My Bar, shopping list, servings 1–12, photo cards), six collections, Ukrainian, theme and language in About, the tour, the tip jar, the offline catalogue.
+- `CLAUDE.md`: Current status (1.2 released, date, build, tag, queue closed) and the `main` line in "Task queue and status".
+- `release/1.2` fast-forwarded into `main` with this commit as the tip; `main` again holds what is on the App Store. No build.
+- Not part of 1.2 and not touched: `design/tokens` (pushed, `cdbfed7`) and `design/tour-spotlight` (local). Both carry their own `CLAUDE.md` / `STATUS.md` lines, so expect a text conflict in those two files when they are merged later.
+- Verified: `npx tsc --noEmit` clean; `npx jest` 155/155 in 17 suites.
+
 ## 2026-11-09 · Raw App Store frames for 1.2 (Claude Code)
 - 16 PNG, 1320 × 2868, RGB without alpha, in `~/Desktop/mocktail-1.2-store/en/` and `/uk/` (`01-home` … `08-about-dark`): iPhone 17 Pro Max, Expo Go, 9:41, DEV "Everything" on, light (07, 08 dark); no code changed. Notes: 08's tip cards show "—" (no StoreKit in Expo Go); 07's name and description come from "Show an example" in both languages (Cyrillic cannot be typed into the simulator).
 
