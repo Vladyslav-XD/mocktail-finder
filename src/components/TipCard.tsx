@@ -3,7 +3,7 @@ import { ActivityIndicator, Animated, Easing, StyleSheet, Text, TouchableOpacity
 import { useTheme } from '../context/ThemeContext';
 import { duration, useReduceMotion } from '../theme/motion';
 import { opacity, radius, sizes, spacing } from '../theme/spacing';
-import { type } from '../theme/typography';
+import { priceMinFontScale, type } from '../theme/typography';
 import { TIP_ICONS } from './icons/barIcons';
 
 export type TipKind = keyof typeof TIP_ICONS;
@@ -68,7 +68,16 @@ export const TipCard = ({ kind, label, price, busy, thanked, thanksLabel, onPres
         {busy ? (
           <ActivityIndicator color={colors.brand} />
         ) : (
-          <Text style={[type.titleM, { color: colors.title }]}>{price ?? '—'}</Text>
+          // One line, always: a long StoreKit price ("19,99 USD", "1 999,00 RSD") shrinks to fit
+          // instead of wrapping. The string itself is shown exactly as StoreKit returns it.
+          <Text
+            numberOfLines={1}
+            adjustsFontSizeToFit
+            minimumFontScale={priceMinFontScale}
+            style={[type.titleM, styles.priceText, { color: colors.title }]}
+          >
+            {price ?? '—'}
+          </Text>
         )}
       </View>
       {thanked && (
@@ -104,8 +113,13 @@ const styles = StyleSheet.create({
     marginBottom: spacing.xs,
   },
   price: {
+    // Full card width, so the price has all of it to fit into.
+    alignSelf: 'stretch',
     minHeight: type.titleM.lineHeight,
     justifyContent: 'center',
+  },
+  priceText: {
+    textAlign: 'center',
   },
   thanks: {
     marginTop: spacing.xs,

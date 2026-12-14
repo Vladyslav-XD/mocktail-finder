@@ -12,7 +12,7 @@ import { FeatureRow } from '../components/FeatureRow';
 import { XIcon } from '../components/icons';
 import { BulletListIcon, GlassIcon, ImageIcon, UsersIcon } from '../components/icons/barIcons';
 import { opacity, radius, sizes, spacing } from '../theme/spacing';
-import { type } from '../theme/typography';
+import { priceMinFontScale, type } from '../theme/typography';
 import { duration } from '../theme/motion';
 import { PRIVACY_URL } from '../constants/links';
 
@@ -171,7 +171,12 @@ const PriceButton = ({ variant, label, skeletonLabel, skeleton, busy, disabled, 
           <View style={[styles.skeleton, { backgroundColor: filled ? colors.skeletonOnBrand : colors.iconBG }]} />
         </>
       ) : (
-        <Text numberOfLines={1} style={[type.button, { color: fg }]}>
+        <Text
+          numberOfLines={1}
+          adjustsFontSizeToFit
+          minimumFontScale={priceMinFontScale}
+          style={[type.button, styles.buttonLabel, { color: fg }]}
+        >
           {label}
         </Text>
       )}
@@ -223,6 +228,9 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: spacing.s,
     paddingHorizontal: spacing.m,
+  },
+  buttonLabel: {
+    flexShrink: 1,
   },
   outline: {
     borderWidth: sizes.outline,

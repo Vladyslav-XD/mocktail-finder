@@ -31,3 +31,10 @@ export const type = {
   /** Share card, drawn at 1080 px wide. */
   cardTitle: { fontFamily: fonts.brand, fontSize: 76, lineHeight: 90 },
 } as const satisfies Record<string, TextStyle>;
+
+/**
+ * How far a one-line label that carries a StoreKit price may shrink to fit before it is cut
+ * (`adjustsFontSizeToFit` + `minimumFontScale`): tip cards and buy buttons. A price is never
+ * reformatted and should never lose its end to "…".
+ */
+export const priceMinFontScale = 0.7;

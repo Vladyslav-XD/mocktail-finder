@@ -258,7 +258,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: spacing.sm,
     marginTop: spacing.m,
-    alignItems: 'flex-start',
+    // Equal heights: a card that grows (the `thanks` pill, large text) pulls the others with it.
+    alignItems: 'stretch',
   },
   tipNote: {
     marginTop: spacing.sm,

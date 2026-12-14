@@ -2,6 +2,37 @@
 
 Append one entry per finished task: date · task · what changed · files · how verified.
 
+## 2026-12-14 · 1.2.1 bug: long StoreKit prices in the tip cards (and one buy button) (Claude Code)
+Bug in live 1.2: About → tip cards. A long price such as "19,99 USD" wrapped to two lines, left-aligned, and its card was taller than the others. Reproduced first, on this branch without the fix (`10-tips-before-fix-light.png`).
+- **`TipCard.tsx`:** the price is one line (`numberOfLines={1}`), shrinks to fit (`adjustsFontSizeToFit`, `minimumFontScale` 0.7), centred (`textAlign: 'center'`); its wrapper has `alignSelf: 'stretch'`, so the text has the full card width. The string is `displayPrice` exactly as StoreKit returns it — nothing is reformatted.
+- **`AboutScreen.tsx` → `styles.tipRow`:** `alignItems: 'stretch'` (was `flex-start`): the three cards always have one height.
+- **Found while checking the other prices — `Button.tsx`:** next to an icon, a long label was laid out at its full width, ran past the button's edge and lost the end of the price: at the button width of a 320 pt phone the collection sheet showed "Відкрити колекцію · 1 999,0…". On a 375 pt phone the same label fits with about 6 pt to spare, so a price one character longer would be cut there too. Now the label has `flexShrink: 1` and shrinks to fit like the tip price (`28-check-collection-button-width-of-320pt-phone-uk.png`). The paywall's own `PriceButton` got the same three props as a precaution; it did not clip in any check. A label that fits looks exactly as before.
+- New token `priceMinFontScale` (0.7) in `src/theme/typography.ts`, used by all three.
+- **Checked with "19,99 USD", "1 999,00 RSD" and "€4.99"** (iPhone 17, iOS 26.5, Expo Go; en and uk):
+
+  | Place | Result |
+  |---|---|
+  | About → tip cards | fixed (above) |
+  | About → "Get Pro · price" (`Button`) | fits, no change in look |
+  | Paywall → "Get Pro · price", "Everything · price" (`PriceButton`) | fits; shrink-to-fit added as a precaution |
+  | Collection sheet → "Unlock collection · price" (`Button` with the lock icon) | fits at 402 pt; clipped at 320 pt — fixed |
+  | Collection sheet → "Everything · price" (`Button`) | fits |
+  | My Bar → locked card "Get Pro · price" (`LockedCard` → `Button`; both segments use it) | fits |
+  | Home → "Everything · price" link beside "Collections" (`SectionTitle`) | fits; not changed — the link never shrinks, the title gives way first |
+  | Home → lock pill on a collection (`PackCard`) | fits: the longest is about 114 pt of the 144 pt available; the card is 160 pt on every phone; not changed |
+
+- **How the prices got on screen:** Expo Go has no store, so for the check `PurchasesContext` returned the three strings from a temporary local mock. It was never committed and is removed (`grep -rn "TMP-" src` is empty). Narrow phones were imitated on the iPhone 17 by temporarily adding side margins that give the exact card / button width of a 375 pt and a 320 pt phone (`12-…`, `13-…`, `28-…`); no second simulator was started. Those margins are removed too.
+- **Tests** — new `src/components/__tests__/storePrices.test.tsx` (13): the tip row with the three prices (and the two long ones with no-break spaces) — each price is the untouched string, one line, shrink-to-fit, centred; the wrapper stretches; the VoiceOver label carries the price unchanged; the "—" of an unreachable store; `tipRow` stretches (read from the source: `AboutScreen` cannot be rendered alone); `Button` with three long labels. Jest has no layout engine, so **equal heights and "no clipping" are shown by the screenshots, not by the test**. Without the fix 11 of the 13 fail.
+- **Screenshots** in `~/Desktop/mocktail-1.2.1/`: `10-tips-before-fix-light`; `11-tips-after-fix-light` / `-dark`; `14-tips-after-fix-uk-light` / `-dark`; `12-tips-card-width-of-375pt-phone-light`; `13-tips-card-width-of-320pt-phone-light`; `20`–`27-check-…` (About, Paywall, collection sheet, My Bar, Home; en and uk); `28-check-collection-button-width-of-320pt-phone-uk`.
+- `TESTING.md` § 7: two items (tip cards; buy buttons).
+- **Not checked:** real StoreKit prices (TestFlight / sandbox only); a real small iPhone; the largest Dynamic Type sizes; the tip row with the `thanks` pill on one card (needs a purchase).
+- **Open questions:**
+  1. At the card width of a 320 pt phone the long tip price stayed whole but looked smaller than 0.7 × 18 pt — this React Native version does not seem to treat `minimumFontScale` as a hard floor. Not investigated; worth a look on a real small iPhone.
+  2. Seen, not changed (not prices): at 320 pt the tip name is cut ("Lemon…"); in Ukrainian the collection title "Січень без алкоголю" takes two lines, so that card's text is taller than its neighbours'.
+  3. `TASKS.md` has no 1.2.1 section yet (it is the closed 1.2 queue); the two 1.2.1 items so far are only in this log.
+- Components changed: `TipCard`, `Button`, `PriceButton` (inside `PaywallScreen`). Files: `src/components/TipCard.tsx`, `src/components/Button.tsx`, `src/screens/AboutScreen.tsx`, `src/screens/PaywallScreen.tsx`, `src/theme/typography.ts`, `src/components/__tests__/storePrices.test.tsx` (new), `TESTING.md`, `STATUS.md`.
+- Verified: `npx tsc --noEmit` clean; `npx jest` 170/170 in 19 suites. Not pushed, no build (Vlad: "no build and no push until I say so").
+
 ## 2026-12-14 · Photo replacement: Limeade (`assets/drinks/12704.jpg`) (Claude Code)
 Task "7. Photo replacement (one file)". Branch `design/tour-spotlight` (decision without asking: the work for the next version is on this chain and the task names no branch; it is one file, easy to cherry-pick elsewhere). Not pushed, no build.
 - Source: `~/Desktop/Mocktail Finder/Drink photos (replacements)/12704 - Limeade.jpg` (2048 × 2048, 1.75 MB) — read only; its checksum is the same before and after. Same framing as the old photo; the lime slices are now real slices instead of hollow rings.

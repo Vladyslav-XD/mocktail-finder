@@ -2,7 +2,7 @@ import React from 'react';
 import { ActivityIndicator, StyleProp, StyleSheet, Text, TouchableOpacity, ViewStyle } from 'react-native';
 import { useTheme } from '../context/ThemeContext';
 import { opacity, radius, sizes, spacing } from '../theme/spacing';
-import { type } from '../theme/typography';
+import { priceMinFontScale, type } from '../theme/typography';
 
 interface ButtonProps {
   label: string;
@@ -66,7 +66,14 @@ export const Button = ({
       ) : (
         <>
           {icon?.(fg)}
-          <Text numberOfLines={1} style={[type.button, { color: fg }]}>
+          {/* Next to an icon a long label ("Unlock collection · 1 999,00 RSD") used to run past the
+              button's edge and lose the end of the price on narrow phones; now it shrinks to fit. */}
+          <Text
+            numberOfLines={1}
+            adjustsFontSizeToFit
+            minimumFontScale={priceMinFontScale}
+            style={[type.button, styles.label, { color: fg }]}
+          >
             {label}
           </Text>
           {trailing?.(fg)}
@@ -84,6 +91,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: spacing.s,
+  },
+  label: {
+    flexShrink: 1,
   },
   outline: {
     borderWidth: sizes.outline,
