@@ -2,6 +2,15 @@
 
 Append one entry per finished task: date · task · what changed · files · how verified.
 
+## 2026-12-14 · 1.2.1: CLAUDE.md and TASKS.md brought up to date (Claude Code)
+Vlad's yes on 14 Dec 2026. Docs only.
+- `CLAUDE.md` → push rule: the current release branch is now `release/1.2.1` (was `release/1.2`). → Current status: a new line "1.2.1 in progress". Its ending differs from the proposed text ("Not pushed, no build yet"): the branch is pushed right after this commit, so the line says "On GitHub as a backup since 14 Dec 2026; no build yet".
+- `TASKS.md`: new section "1.2.1 — patch release" — three finished items ticked (branch and version `e1f077c`, Limeade photo `f5dfa68`, long StoreKit prices `e2ec992`) and two open items for Vlad: the phone checks from `TESTING.md` § 7 (tip cards; buy buttons). Both need a TestFlight build, which needs Vlad's ok. The rules line at the top named `release/1.2` as the branch the push permission covers; it now says `release/1.2.1`, to agree with `CLAUDE.md`.
+- **Vlad's decision on the two 320 pt questions** from the entry below (the tip price that shrinks below 0.7; the cut tip name and the two-line collection title): leave the code as it is. They stay open here, to look at on a real small iPhone.
+- Still open, from earlier: Surprise with 5–6 tags (design item); the questions of the tour-spotlight branch are in that branch's `STATUS.md`.
+- Files: `CLAUDE.md`, `TASKS.md`, `STATUS.md`. No code change.
+- Verified: `npx tsc --noEmit` clean; `npx jest` 170/170 in 19 suites.
+
 ## 2026-12-14 · 1.2.1 bug: long StoreKit prices in the tip cards (and one buy button) (Claude Code)
 Bug in live 1.2: About → tip cards. A long price such as "19,99 USD" wrapped to two lines, left-aligned, and its card was taller than the others. Reproduced first, on this branch without the fix (`10-tips-before-fix-light.png`).
 - **`TipCard.tsx`:** the price is one line (`numberOfLines={1}`), shrinks to fit (`adjustsFontSizeToFit`, `minimumFontScale` 0.7), centred (`textAlign: 'center'`); its wrapper has `alignSelf: 'stretch'`, so the text has the full card width. The string is `displayPrice` exactly as StoreKit returns it — nothing is reformatted.

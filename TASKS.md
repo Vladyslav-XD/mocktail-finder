@@ -1,6 +1,6 @@
 # TASKS — queue for Claude Code (Mocktail Finder 1.2 "Pro")
 
-Rules (see CLAUDE.md): work top-down, one task = one commit with a clear message, tick the box here and append an entry to `STATUS.md` when a task is done. `npx tsc --noEmit` clean before every commit. Standing push permission covers `release/1.2` and tags only; no `eas build`, `eas submit` or other pushes without Vlad's explicit ok. Keep UK spelling in the UI. Do not change `.env.local`. Explain each step and the reasoning to Vlad in Ukrainian before running it.
+Rules (see CLAUDE.md): work top-down, one task = one commit with a clear message, tick the box here and append an entry to `STATUS.md` when a task is done. `npx tsc --noEmit` clean before every commit. Standing push permission covers the current release branch (now `release/1.2.1`) and tags only; no `eas build`, `eas submit` or other pushes without Vlad's explicit ok. Keep UK spelling in the UI. Do not change `.env.local`. Explain each step and the reasoning to Vlad in Ukrainian before running it.
 
 The 1.1 queue is closed (1.1.0 build 5 released 24 Sept 2026; see STATUS.md).
 
@@ -77,3 +77,17 @@ How the handoff's prompt maps onto this repo:
   - **Tests:** the 58 without a network; search, filters, tags, My Bar and servings on the bundled data; no reference to the TheCocktailDB or Unsplash domains in `src`. TESTING.md: an item "Airplane mode: catalogue, recipes, photos, collections, own recipes all there; only purchases say the store is unavailable"; drop the items about loading the catalogue.
   - **Do not touch:** collections, purchases, the tour, translations.
   - **Stop before the build:** screenshots of Home, Recipe, About (credit line) and airplane mode, SE, en / uk, in `~/Desktop/mocktail-1.2-offline/`; STATUS.md. Build 9 only after Vlad's ok.
+
+## 1.2.1 — patch release (started 14 Dec 2026)
+
+The 1.2 queue above is closed. Branch `release/1.2.1`, off `main` at `8d0bb00`. Same rules; no `eas build` or upload without Vlad's ok.
+
+- [x] 1. **Branch and version.** Done: `e1f077c`, 14 Dec 2026. `release/1.2.1` off `main`; `expo.version` 1.2.0 → 1.2.1 in `app.json`.
+
+- [x] 2. **Limeade photo.** Done: `f5dfa68`, 14 Dec 2026 (cherry-picked from `ddab33c` on `design/tour-spotlight`). `assets/drinks/12704.jpg` from Vlad's new 2048 px original: 900 × 900 JPEG, quality 82. Test `drinkPhotoAssets.test.ts`; `TESTING.md` § 4.
+
+- [x] 3. **Long StoreKit prices.** Done: `e2ec992`, 14 Dec 2026. Bug in live 1.2: in About a long tip price ("19,99 USD") wrapped to two lines and its card was taller than the others. The price is now one line, shrinks to fit, centred; the three cards have one height. Also: a buy button with an icon ("Unlock collection · price") no longer loses the end of the price on narrow phones. The price string stays exactly as StoreKit returns it. Test `storePrices.test.tsx`; `TESTING.md` § 7.
+
+- [ ] 4. **Phone check — long price in the tip cards** (Vlad, on a real iPhone; `TESTING.md` § 7, first item). Needs a TestFlight build and a sandbox region with a long price (e.g. "19,99 USD", Serbian "1 999,00 RSD"). Expected: every price on one line, centred, whole — no wrap, no "…"; a longer price a little smaller; three cards of one height, also after a tip (the "Cheers!" / «Будьмо!» pill); light and dark, en and uk; the smallest iPhone too.
+
+- [ ] 5. **Phone check — long price on the buy buttons** (Vlad, on a real iPhone; `TESTING.md` § 7, second item). Same region: Paywall ("Get Pro · price", "Everything · price"), collection sheet ("Unlock collection · price"), My Bar, About, Home ("Everything · price" beside "Collections", the lock pills on the collections). Expected: the price whole, on one line, inside the button; on the smallest iPhone a long label gets a little smaller instead of being cut.
