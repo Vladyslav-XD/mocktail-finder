@@ -2,6 +2,15 @@
 
 Append one entry per finished task: date · task · what changed · files · how verified.
 
+## 2026-12-14 · 1.2.1 build 9 — uploaded to App Store Connect / TestFlight (Claude Code)
+- Vlad's ok in the chat ("Upload"), after the pre-upload screenshots (entry below).
+- `npx eas-cli@latest submit --platform ios --id d268d0f6-… --non-interactive`: **uploaded** (exit code 0, "Your binary has been successfully uploaded to App Store Connect"). Build 1.2.1 (9), commit `e75e1d4`; `ascAppId` and the API key came from `eas.json` and Expo's servers, no login was asked. The command took more than 10 minutes (waiting on Expo's submission queue).
+- Submission: https://expo.dev/accounts/filon-experience-design/projects/mocktail-finder/submissions/2342cfbc-a149-490a-b449-7124fa034153
+- **Not verified:** that Apple finished processing the build and that it shows in TestFlight — Apple emails Vlad when processing ends (usually 5–10 minutes). Nothing else in App Store Connect was touched; the build is **not submitted for review**.
+- **Next (Vlad):** install 1.2.1 (9) from TestFlight and run `TESTING.md` § 4 (Limeade photo) and § 7 (long prices; needs a sandbox region with a long price) — `TASKS.md` → 1.2.1, items 4 and 5. Submitting for review and What's New for 1.2.1 are Vlad's / Cowork's clicks.
+- Files: `STATUS.md`, `CLAUDE.md` (Current status: build 9 uploaded). No code change.
+- Verified: `npx tsc --noEmit` clean; `npx jest` 170/170 in 19 suites.
+
 ## 2026-12-14 · 1.2.1: pre-upload screenshots, smallest and largest phone (Claude Code)
 Vlad's yes ("Так, зроби знімки"). Screenshots only; no code change, build 9 is still not uploaded.
 - **Devices (simulators, iOS 26.5, Expo Go):** iPhone SE (3rd generation), 375 × 667 pt — the smallest; iPhone 17 Pro Max, 440 × 956 pt — the largest. Light and dark, en and uk.
