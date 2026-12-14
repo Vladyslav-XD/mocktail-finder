@@ -2,6 +2,14 @@
 
 Append one entry per finished task: date · task · what changed · files · how verified.
 
+## 2026-12-14 · 1.2.1 started: branch and version (Claude Code)
+- Branch `release/1.2.1` created off `main` at `8d0bb00` (1.2.0 build 8, the closed 1.2). `expo.version` in `app.json`: 1.2.0 → **1.2.1** (Vlad's ok on 14 Dec 2026). The build number still comes from EAS (`appVersionSource: remote`); nothing else carries the version.
+- Not pushed and no build: Vlad said "no build and no push until I say so" for this branch, so the standing push rule is on hold here.
+- `CLAUDE.md` not edited: its push rule and "Current status" still name `release/1.2` — the change is proposed to Vlad, waiting for his yes.
+- This branch does not contain the design work (`design/tokens`, `design/tour-spotlight`); those branches stay as they are.
+- Files: `app.json`, `STATUS.md`.
+- Verified: `npx tsc --noEmit` clean; `npx jest` 155/155 in 17 suites.
+
 ## 2026-12-14 · 1.2 is live — release closed (Claude Code)
 - **1.2.0 (build 8) released on the App Store on 12 November 2026:** https://apps.apple.com/app/id6811610325
 - Facts and where they came from: Vlad confirmed on 14 Dec that 1.2 is live and that App Store Connect shows build 8. The date is from the public App Store page (Version 1.2 — 12 Nov 2026; the same page shows 24 Sep for 1.1, which matches the 1.1 entry below), read on 14 Dec with Vlad's ok and confirmed by him; it was not read from App Store Connect → History.
