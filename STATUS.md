@@ -2,6 +2,16 @@
 
 Append one entry per finished task: date · task · what changed · files · how verified.
 
+## 2026-12-14 · 1.2.1 build 9 — built, not uploaded (Claude Code)
+- Vlad's ok in the chat ("роби білд"). `npx eas-cli@latest build --platform ios --profile production --non-interactive`: **finished**, version **1.2.1**, build number **9** (EAS incremented it from 8), commit `e75e1d4` (`release/1.2.1`, the same commit as on GitHub), profile production, distribution store. Build: https://expo.dev/accounts/filon-experience-design/projects/mocktail-finder/builds/d268d0f6-5b98-4d3c-a001-edf5b2be76c4
+- Before the build: clean tree; `npx tsc --noEmit` clean; `npx jest` 170/170 in 19 suites; `npx expo export --platform ios` bundled without errors; the last EAS build was 1.2.0 (8).
+- **Not done:** `eas submit` (upload to App Store Connect / TestFlight) — it needs Vlad's separate "upload". Nothing in App Store Connect was touched.
+- **Before the upload (Vlad's rule):** screenshots on the smallest and the largest phone, light and dark, en and uk. So far the 1.2.1 screenshots are from the iPhone 17 only (`~/Desktop/mocktail-1.2.1/`); the narrow widths were imitated, not shot on a small phone.
+- **After the upload:** `TESTING.md` on the phone — § 4 (new Limeade photo) and § 7 (long prices; `TASKS.md` → 1.2.1, items 4 and 5).
+- `CLAUDE.md` → Current status: the 1.2.1 line now names build 9 instead of "no build yet" (kept in sync, as the file asks).
+- Files: `CLAUDE.md`, `STATUS.md`. No code change after the build's commit.
+- Verified: `eas build:view d268d0f6-…` → finished, 1.2.1 (9), commit `e75e1d4`. `npx tsc --noEmit` clean; `npx jest` 170/170 in 19 suites.
+
 ## 2026-12-14 · 1.2.1: CLAUDE.md and TASKS.md brought up to date (Claude Code)
 Vlad's yes on 14 Dec 2026. Docs only.
 - `CLAUDE.md` → push rule: the current release branch is now `release/1.2.1` (was `release/1.2`). → Current status: a new line "1.2.1 in progress". Its ending differs from the proposed text ("Not pushed, no build yet"): the branch is pushed right after this commit, so the line says "On GitHub as a backup since 14 Dec 2026; no build yet".
