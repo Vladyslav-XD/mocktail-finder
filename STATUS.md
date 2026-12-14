@@ -2,6 +2,38 @@
 
 Append one entry per finished task: date · task · what changed · files · how verified.
 
+## 2026-12-14 · Design system Stage 1, follow-up 2 — the last animation values (Claude Code)
+Vlad's answers (14 Dec 2026) to the open questions of the follow-up below.
+- **New in `motion.ts`, exact current values:** `splash` (`logoScaleFrom` 0.8, `sheenOpacity.dim` 0.35 / `.bright` 0.85, `sheenTravel` 0.5 of the screen width); `duration.logoPulse` 2000 and `logoPulse` (`from` 0.98, `to` 1.04); `tipWave` (`offset` 0 / 350 / 700 ms, `hop` rise −3 pt and scale 1.07); `swipe.friction` 2.
+- **Uses:** `SplashScreen` (logo scale-in, sheen opacity and travel; the sheen layer width is now `1 + splash.sheenTravel`, still 1.5), `AnimatedMartiniIcon` (default `pulseDuration`, pulse scale), `TipCard` (`WAVE_OFFSET` and `HOP` constants gone), `CheckRow` (`friction`). No visual or behaviour change.
+- Two values go a little beyond the list in the answer, both from the same open question: the sheen travel (0.5) and the tip `HOP` (−3 / 1.07). They sit next to the listed ones, so they moved together.
+- Guard: the second check in `noRawValues.test.ts` also catches a fractional `Animated.Value(…)` or `toValue`, a numeric default `…Duration` prop, `friction`, `width * n` and `*OFFSET*` / `*HOP*` constants. Checked on a throwaway file with one line of each (all six reported; file removed). `tokens.test.ts` pins the new tokens.
+- **Decisions recorded, no code change:** both press springs stay (`spring.press.tab`, `spring.press.favourite` — two different controls); Surprise with 5–6 tags stays an open design item; the white frame after the splash is not fixed here — logged in `TASKS.md` → "Next release (after 1.2) — bugs" with the cause.
+- **Not touched, on Vlad's instruction:** `src/onboarding/CoachOverlay.tsx` — the next task rewrites the tour highlight and moves `HOLE_PAD`, `GAP`, `CARET`, `RING_RADIUS`, `PULSE_SPREAD`, `EDGE_TOP`, `EDGE_BOTTOM` into the theme. The guard does not look at those names yet.
+- Files: `src/theme/motion.ts`, `src/theme/__tests__/tokens.test.ts`, `src/__tests__/noRawValues.test.ts`, `src/screens/SplashScreen.tsx`, `src/components/AnimatedMartiniIcon.tsx`, `src/components/TipCard.tsx`, `src/components/CheckRow.tsx`, `TASKS.md`, `TESTING.md` (§ 11), `CLAUDE.md` (commit list in Current status), `STATUS.md`.
+
+**Verify**
+```
+$ npx tsc --noEmit
+(no output)
+$ npx jest
+Test Suites: 20 passed, 20 total
+Tests:       184 passed, 184 total
+$ grep -rEn "<the Stage 1 pattern, the same command as in the 5/5 entry below>" src --include=*.ts --include=*.tsx | grep -v "^src/theme/" | grep -v __tests__
+src/navigation/StackNavigator.tsx:21:          elevation: 0,
+src/navigation/StackNavigator.tsx:22:          shadowOpacity: 0,
+src/components/ShareCard.tsx:52:            style={{ fontSize: s(M.tags.fontSize), lineHeight: s(M.tags.lineHeight), marginTop: s(M.tags.marginTop), color: K.tags, fontWeight: '500' }}
+$ grep -rEn "<the follow-up pattern: RAW_PROP in noRawValues.test.ts>" src --include=*.ts --include=*.tsx | grep -v "^src/theme/" | grep -v __tests__ | grep -v "^src/components/icons/"
+(no output)
+```
+- Simulator (iPhone 17, iOS 26.5, Expo Go, light), fresh start on a clean bundler cache, eight frames through the start: splash with the logo and the sheen as before → the white frame (`16-white-frame-after-splash.png` in `~/Desktop/mocktail-tokens/`, the bug in `TASKS.md`) → Home. About opens, the three tip cards render (no prices in Expo Go). No errors in the Metro log.
+- Not checked in the simulator: the tip icons' hop and the logo pulse in motion (stills only), and the swipe on a shopping-list row (`CheckRow`, a Pro screen). Values are unchanged and pinned by tests; TESTING.md § 11 has the phone check.
+- `design/tokens` pushed to `origin` after this commit (no force). Not merged into `release/1.2`, no build.
+
+**Open questions**
+1. Design item (kept): Surprise with five or six tags — the sticky photo + title card take a little over half the screen.
+2. Raw numbers the guard still does not look at, for a later stage if wanted: `CoachOverlay` constants (next task); `BottomSheet` `DISMISS_DISTANCE` 80 and `DISMISS_VELOCITY` 0.5 (gesture thresholds); `TipCard` loop steps 0.6 / 0.68 / 0.77 and the logo bubble fractions and viewBox numbers in `AnimatedMartiniIcon` (keyframe positions and glyph geometry); `RandomScreen` `TITLE_CARD_ESTIMATE` 92; the splash sheen's gradient direction points.
+
 ## 2026-12-14 · Design system Stage 1, follow-up — tokens for the values that had none (Claude Code)
 Vlad's answers (14 Dec 2026) to the open questions of commit 5/5.
 - **Dimming (visual, approved):** Add Recipe "Save Recipe" while saving 0.6 → `opacity.disabled` (0.5); `RecipeCard` press 0.9 → `opacity.pressed` (0.8).
@@ -34,9 +66,9 @@ $ grep -rEn "\b(size|strokeWidth)=\{[0-9]|activeOpacity=\{0?\.[0-9]|\bopacity:[^
 
 **Open questions**
 1. Design item (kept): Surprise with five or six tags — the sticky photo + title card take a little over half the screen.
-2. Two press springs: `spring.press.tab` and `spring.press.favourite` differ (0.85 / 8 against 0.8 / 12). Kept exact, as asked. One spring for both in a later stage?
-3. Still raw, not covered by the answers: the splash keyframes (logo scale 0.8 → 1, sheen opacity 0.35 ↔ 0.85, sheen travel of half a screen width); `AnimatedMartiniIcon` default `pulseDuration = 2000` (not used now: the header switches the pulse off, the splash passes its own) and its scale 0.98 ↔ 1.04; in 1.2 components `TipCard` `WAVE_OFFSET` 0 / 350 / 700 ms and `HOP`, `CheckRow` swipe `friction={2}`. Tokens, or exceptions?
-4. Seen while checking, not from this change (`App.tsx` is as on `release/1.2`): after the splash fades out there is a white frame before Home appears — the splash fades to transparent over a white root and the app mounts only then. Worth a look in a later stage (dark theme especially).
+2. (Answered 14 Dec 2026: keep both, they are two different controls.) Two press springs: `spring.press.tab` and `spring.press.favourite` differ (0.85 / 8 against 0.8 / 12). Kept exact, as asked. One spring for both in a later stage?
+3. (Resolved 14 Dec 2026: tokens in `motion.ts`, see follow-up 2 above.) Still raw, not covered by the answers: the splash keyframes (logo scale 0.8 → 1, sheen opacity 0.35 ↔ 0.85, sheen travel of half a screen width); `AnimatedMartiniIcon` default `pulseDuration = 2000` (not used now: the header switches the pulse off, the splash passes its own) and its scale 0.98 ↔ 1.04; in 1.2 components `TipCard` `WAVE_OFFSET` 0 / 350 / 700 ms and `HOP`, `CheckRow` swipe `friction={2}`. Tokens, or exceptions?
+4. (14 Dec 2026: not fixed on this branch; logged in `TASKS.md` as a bug for the next release.) Seen while checking, not from this change (`App.tsx` is as on `release/1.2`): after the splash fades out there is a white frame before Home appears — the splash fades to transparent over a white root and the app mounts only then. Worth a look in a later stage (dark theme especially).
 
 ## 2026-12-14 · Design system Stage 1, follow-up — Add Recipe step circle centred (Claude Code)
 - Vlad's answer to open question 1 below ("Так, відцентруй"): the step number circle is centred on the first line of its field again. `stepCircle.marginTop`: `spacing.s` (8) → `(sizes.input - sizes.stepNumber) / 2` (14), the same rule as the remove button beside it.

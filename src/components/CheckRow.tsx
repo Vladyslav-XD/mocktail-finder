@@ -2,7 +2,7 @@ import React, { useRef } from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import Swipeable from 'react-native-gesture-handler/Swipeable';
 import { useTheme } from '../context/ThemeContext';
-import { opacity, radius, sizes, spacing, type } from '../theme';
+import { opacity, radius, sizes, spacing, swipe, type } from '../theme';
 import { CheckIcon } from './icons';
 
 interface CheckRowProps {
@@ -45,7 +45,7 @@ export const CheckRow = ({ label, amount, checked, onToggle, onDelete, deleteLab
         renderRightActions={renderDelete}
         rightThreshold={sizes.swipeAction / 2}
         overshootRight={false}
-        friction={2}
+        friction={swipe.friction}
       >
         <TouchableOpacity
           activeOpacity={opacity.pressed}

@@ -32,6 +32,15 @@ const RAW_PROP = new RegExp(
     '\\bopacity:[^,}]*\\b0?\\.[0-9]',
     '\\b(speed|bounciness):\\s*[0-9]',
     '_MS\\s*=\\s*[0-9]',
+    // Animation keyframes and gesture feel: a fractional start or target value (0 and 1
+    // are fine), a default duration prop, a swipe friction, a share of the screen width,
+    // a wave offset or hop constant.
+    'Animated\\.Value\\(-?[0-9]*\\.[0-9]',
+    'toValue:\\s*-?[0-9]*\\.[0-9]',
+    '[a-zA-Z]*Duration\\s*=\\s*[0-9]',
+    '\\bfriction[=:]\\s*\\{?[0-9]',
+    '(^|[^.\\w])width\\s*\\*\\s*[0-9]',
+    '^const [A-Z0-9_]*(OFFSET|HOP)[A-Z0-9_]*\\b.*=.*[0-9]',
   ].join('|')
 );
 
@@ -79,7 +88,7 @@ describe('no raw design values outside src/theme', () => {
     expect(found).toEqual([]);
   });
 
-  it('passes no raw icon size, dimming step, press spring or timing constant', () => {
+  it('passes no raw icon size, dimming step, press spring, timing constant or animation keyframe', () => {
     const found: string[] = [];
     for (const file of files) {
       const rel = path.relative(SRC, file).split(path.sep).join('/');

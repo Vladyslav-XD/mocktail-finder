@@ -77,3 +77,12 @@ How the handoff's prompt maps onto this repo:
   - **Tests:** the 58 without a network; search, filters, tags, My Bar and servings on the bundled data; no reference to the TheCocktailDB or Unsplash domains in `src`. TESTING.md: an item "Airplane mode: catalogue, recipes, photos, collections, own recipes all there; only purchases say the store is unavailable"; drop the items about loading the catalogue.
   - **Do not touch:** collections, purchases, the tour, translations.
   - **Stop before the build:** screenshots of Home, Recipe, About (credit line) and airplane mode, SE, en / uk, in `~/Desktop/mocktail-1.2-offline/`; STATUS.md. Build 9 only after Vlad's ok.
+
+## Next release (after 1.2) — bugs
+
+- [ ] **White frame between the splash and Home.** Found 14 Dec 2026 on `design/tokens` while checking the Stage 1 tokens (simulator, iPhone 17, iOS 26.5, Expo Go); not caused by that work — `App.tsx` is as on `release/1.2`. Do not fix on `design/tokens`.
+  - **What happens:** the animated splash fades out (`duration.splashFadeOut`, 400 ms), then for a moment the screen is plain white with an invisible status bar (white clock on white), then Home appears.
+  - **Why:** `App.tsx` renders either `SplashScreen` or the app, never both. `SplashScreen` fades its own opacity to 0 and only then calls `onFinish`, so it fades over the root view, which has no background (white), and the providers and `RootNavigator` mount after that. `<StatusBar style="light" />` stays light during the gap.
+  - **Worse in dark:** the gap is white in the dark theme too — a white flash between the teal splash and the dark Home. Reasoned from the code (the root has no themed background, and the theme provider is not mounted yet); the frame itself was seen in the light theme only. Check it on a phone in dark mode first.
+  - **Ideas, not decided:** mount the app under the splash and fade the splash out on top of it; or give the root view the splash colour (`app.json` splash `#01A6AF`) so the fade ends on teal. A design call for Vlad; no new copy needed.
+  - **Done when:** no white frame from the native splash to Home, light and dark, on the smallest and the largest phone; a `TESTING.md` item for it.

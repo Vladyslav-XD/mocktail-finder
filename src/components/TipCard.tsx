@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { ActivityIndicator, Animated, Easing, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useTheme } from '../context/ThemeContext';
-import { duration, opacity, radius, sizes, spacing, type, useReduceMotion } from '../theme';
+import { duration, opacity, radius, sizes, spacing, tipWave, type, useReduceMotion } from '../theme';
 import { TIP_ICONS } from './icons/barIcons';
 
 export type TipKind = keyof typeof TIP_ICONS;
@@ -18,8 +18,7 @@ interface TipCardProps {
 }
 
 /** Each icon hops in turn: the "wave" (prototype `mftippop`, offsets 0 / 0.35 / 0.7 s). */
-const WAVE_OFFSET: Record<TipKind, number> = { tipSmall: 0, tipMedium: 350, tipLarge: 700 };
-const HOP = { rise: -3, scale: 1.07 };
+const waveOffset: Record<TipKind, number> = tipWave.offset;
 
 /** Tip jar card (README → Screens → About): icon, name, price; the `thanks` pill after a tip. Unlocks nothing. */
 export const TipCard = ({ kind, label, price, busy, thanked, thanksLabel, onPress }: TipCardProps) => {
@@ -32,7 +31,7 @@ export const TipCard = ({ kind, label, price, busy, thanked, thanksLabel, onPres
     const loop = Animated.loop(
       Animated.timing(wave, { toValue: 1, duration: duration.tipWave, easing: Easing.linear, useNativeDriver: true })
     );
-    const start = setTimeout(() => loop.start(), WAVE_OFFSET[kind]);
+    const start = setTimeout(() => loop.start(), waveOffset[kind]);
     return () => {
       clearTimeout(start);
       loop.stop();
@@ -41,8 +40,8 @@ export const TipCard = ({ kind, label, price, busy, thanked, thanksLabel, onPres
 
   // Rest until 60 %, hop at 68 %, land at 77 % (prototype keyframes).
   const steps = [0, 0.6, 0.68, 0.77, 1];
-  const translateY = reduceMotion ? 0 : wave.interpolate({ inputRange: steps, outputRange: [0, 0, HOP.rise, 0, 0] });
-  const scale = reduceMotion ? 1 : wave.interpolate({ inputRange: steps, outputRange: [1, 1, HOP.scale, 1, 1] });
+  const translateY = reduceMotion ? 0 : wave.interpolate({ inputRange: steps, outputRange: [0, 0, tipWave.hop.rise, 0, 0] });
+  const scale = reduceMotion ? 1 : wave.interpolate({ inputRange: steps, outputRange: [1, 1, tipWave.hop.scale, 1, 1] });
   const Icon = TIP_ICONS[kind];
   const unavailable = price == null;
 

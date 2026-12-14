@@ -4,7 +4,7 @@ import { View, StyleSheet, Animated, Easing, Dimensions } from 'react-native';
 const { width } = Dimensions.get('window');
 import { LinearGradient } from 'expo-linear-gradient';
 import { AnimatedMartiniIcon } from '../components/AnimatedMartiniIcon';
-import { duration, lightColors, sizes } from '../theme';
+import { duration, lightColors, sizes, splash } from '../theme';
 
 // The splash is theme-independent and runs before the saved theme is loaded (it sits
 // outside ThemeProvider), so it reads the light palette directly, not useTheme().
@@ -24,10 +24,10 @@ interface SplashScreenProps {
  */
 
 export const SplashScreen = ({ ready, onFinish }: SplashScreenProps) => {
-  const logoScale = useRef(new Animated.Value(0.8)).current;
+  const logoScale = useRef(new Animated.Value(splash.logoScaleFrom)).current;
   const logoOpacity = useRef(new Animated.Value(0)).current;
-  const gradientOpacity = useRef(new Animated.Value(0.35)).current;
-  const gradientTranslateX = useRef(new Animated.Value(-width * 0.5)).current;
+  const gradientOpacity = useRef(new Animated.Value(splash.sheenOpacity.dim)).current;
+  const gradientTranslateX = useRef(new Animated.Value(-width * splash.sheenTravel)).current;
   const screenOpacity = useRef(new Animated.Value(1)).current;
 
   useEffect(() => {
@@ -51,7 +51,7 @@ export const SplashScreen = ({ ready, onFinish }: SplashScreenProps) => {
       Animated.sequence([
         Animated.parallel([
           Animated.timing(gradientOpacity, {
-            toValue: 0.85,
+            toValue: splash.sheenOpacity.bright,
             duration: duration.splashSweep,
             easing: Easing.inOut(Easing.sin),
             useNativeDriver: true,
@@ -65,13 +65,13 @@ export const SplashScreen = ({ ready, onFinish }: SplashScreenProps) => {
         ]),
         Animated.parallel([
           Animated.timing(gradientOpacity, {
-            toValue: 0.35,
+            toValue: splash.sheenOpacity.dim,
             duration: duration.splashSweep,
             easing: Easing.inOut(Easing.sin),
             useNativeDriver: true,
           }),
           Animated.timing(gradientTranslateX, {
-            toValue: -width * 0.5,
+            toValue: -width * splash.sheenTravel,
             duration: duration.splashSweep,
             easing: Easing.inOut(Easing.ease),
             useNativeDriver: true,
@@ -118,7 +118,7 @@ export const SplashScreen = ({ ready, onFinish }: SplashScreenProps) => {
           top: 0,
           bottom: 0,
           left: 0,
-          width: width * 1.5,
+          width: width * (1 + splash.sheenTravel),
           opacity: gradientOpacity,
           transform: [{ translateX: gradientTranslateX }],
         }}

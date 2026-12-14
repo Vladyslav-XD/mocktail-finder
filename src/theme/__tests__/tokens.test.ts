@@ -1,5 +1,5 @@
 import { darkColors, lightColors } from '../colors';
-import { duration, spring } from '../motion';
+import { duration, logoPulse, splash, spring, swipe, tipWave } from '../motion';
 import { opacity, shadows, sizes } from '../spacing';
 
 /**
@@ -88,5 +88,29 @@ describe('Stage 1 follow-up tokens (values that had no token)', () => {
   it('pressed and disabled are the only dimming steps a control uses', () => {
     expect(opacity.pressed).toBe(0.8);
     expect(opacity.disabled).toBe(0.5);
+  });
+});
+
+describe('Stage 1 motion keyframes (the last raw animation values)', () => {
+  it('splash: logo scales in from 0.8, the sheen goes 0.35 to 0.85 over half a screen', () => {
+    expect(splash).toEqual({ logoScaleFrom: 0.8, sheenOpacity: { dim: 0.35, bright: 0.85 }, sheenTravel: 0.5 });
+  });
+
+  it('the logo breathes between 0.98 and 1.04, 2 s each way by default', () => {
+    expect(logoPulse).toEqual({ from: 0.98, to: 1.04 });
+    expect(duration.logoPulse).toBe(2000);
+  });
+
+  it('tip jar icons hop 350 ms apart, 3 pt up at 1.07', () => {
+    expect(tipWave.offset).toEqual({ tipSmall: 0, tipMedium: 350, tipLarge: 700 });
+    expect(tipWave.hop).toEqual({ rise: -3, scale: 1.07 });
+  });
+
+  it('the whole wave fits in one loop', () => {
+    expect(Math.max(...Object.values(tipWave.offset))).toBeLessThan(duration.tipWave);
+  });
+
+  it('the swipe-to-delete row resists the finger twice', () => {
+    expect(swipe.friction).toBe(2);
   });
 });

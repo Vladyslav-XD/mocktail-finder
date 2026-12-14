@@ -30,7 +30,33 @@ export const duration = {
   splashSweep: 1300,
   /** Splash logo pulse, one direction; a full breath is about 1.6 s. */
   splashLogoPulse: 800,
+  /** The logo's pulse at its default pace, one direction; a full breath is 4 s. */
+  logoPulse: 2000,
 };
+
+/** Splash keyframes. */
+export const splash = {
+  /** The logo scales in from here to 1. */
+  logoScaleFrom: 0.8,
+  /** Light sheen: dim where its sweep starts, bright at the far end. */
+  sheenOpacity: { dim: 0.35, bright: 0.85 },
+  /** How far the sheen travels, as a share of the screen width (its layer is that much wider). */
+  sheenTravel: 0.5,
+};
+
+/** The logo's "breathing" pulse: it scales between these two. */
+export const logoPulse = { from: 0.98, to: 1.04 };
+
+/** Tip jar: the three icons hop in turn (prototype `mftippop`). */
+export const tipWave = {
+  /** Delay before each card's loop starts, ms. */
+  offset: { tipSmall: 0, tipMedium: 350, tipLarge: 700 },
+  /** The hop at its peak: lift in pt and scale. */
+  hop: { rise: -3, scale: 1.07 },
+};
+
+/** Swipe to delete (`CheckRow`): how hard the row resists the finger; 1 follows it exactly. */
+export const swipe = { friction: 2 };
 
 /**
  * Press springs (`Animated.spring`): the control shrinks to `scale` while it is held and

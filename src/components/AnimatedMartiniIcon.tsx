@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { View, Animated, Easing } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
-import { duration, sizes, useReduceMotion } from '../theme';
+import { duration, logoPulse, sizes, useReduceMotion } from '../theme';
 import { useTheme } from '../context/ThemeContext';
 
 /**
@@ -92,7 +92,7 @@ interface AnimatedMartiniIconProps {
   /** Left out, the logo is drawn in `colors.onGradient`. */
   color?: string;
   disablePulsing?: boolean;
-  /** Duration of one direction of the breathing pulse (ms). Default 2000 = a 4 s breath. */
+  /** Duration of one direction of the breathing pulse (ms). Default `duration.logoPulse` = a 4 s breath. */
   pulseDuration?: number;
 }
 
@@ -100,9 +100,9 @@ export const AnimatedMartiniIcon = ({
   size = sizes.logo,
   color,
   disablePulsing = false,
-  pulseDuration = 2000,
+  pulseDuration = duration.logoPulse,
 }: AnimatedMartiniIconProps) => {
-  const logoScale = useRef(new Animated.Value(0.98)).current;
+  const logoScale = useRef(new Animated.Value(logoPulse.from)).current;
   const scaleRatio = size / sizes.logo;
   const reduceMotion = useReduceMotion();
   const { colors } = useTheme();
@@ -113,13 +113,13 @@ export const AnimatedMartiniIcon = ({
     const pulse = Animated.loop(
       Animated.sequence([
         Animated.timing(logoScale, {
-          toValue: 1.04,
+          toValue: logoPulse.to,
           duration: pulseDuration,
           easing: Easing.inOut(Easing.sin),
           useNativeDriver: true,
         }),
         Animated.timing(logoScale, {
-          toValue: 0.98,
+          toValue: logoPulse.from,
           duration: pulseDuration,
           easing: Easing.inOut(Easing.sin),
           useNativeDriver: true,
