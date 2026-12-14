@@ -548,7 +548,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: spacing.m,
-    marginTop: spacing.s,
+    // Centred on the first line of the step field (the field grows downwards).
+    marginTop: (sizes.input - sizes.stepNumber) / 2,
   },
   stepNumber: type.pill,
   stepInput: {

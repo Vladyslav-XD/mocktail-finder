@@ -2,6 +2,13 @@
 
 Append one entry per finished task: date · task · what changed · files · how verified.
 
+## 2026-12-14 · Design system Stage 1, follow-up — Add Recipe step circle centred (Claude Code)
+- Vlad's answer to open question 1 below ("Так, відцентруй"): the step number circle is centred on the first line of its field again. `stepCircle.marginTop`: `spacing.s` (8) → `(sizes.input - sizes.stepNumber) / 2` (14), the same rule as the remove button beside it.
+- New test `src/__tests__/addRecipeStepRow.test.ts`: the first text line of a field is centred in `sizes.input` (hairline + `spacing.sm` + half of `type.body.lineHeight` = 24), and the circle and the remove button are both centred on it.
+- Files: `src/screens/AddRecipeScreen.tsx`, `src/__tests__/addRecipeStepRow.test.ts` (new), `TESTING.md` (§ 11, Add Recipe sizes item), `STATUS.md`.
+- Verified: `npx tsc --noEmit` clean; `npx jest` 172/172 in 20 suites; the Stage 1 verify grep still returns only the three exceptions. Simulator (iPhone 17, iOS 26.5, Expo Go), light and dark: circle, first placeholder line and the remove button share one centre line; with a two-line placeholder the circle stays on the first line. Screenshots `14-add-recipe-steps-centred-light.png`, `15-add-recipe-steps-centred-dark.png` in `~/Desktop/mocktail-tokens/`.
+- Not pushed, no build.
+
 ## 2026-12-10 · Design system Stage 1, commit 5/5 — shadows, motion, cleanup (Claude Code)
 - New: `shadows.card` (offset 0/2, opacity 0.1, radius 4, elevation 3) and `duration.cardFade` (400). `RecipeCard`: fade → `duration.cardFade`, favourite button → `shadows.card`. Surprise: title card and the two content cards → `shadows.card` (the title card's heavier 0/10 · 15 shadow is gone), round buttons on the photo → `shadows.segment` (approved, same as the float buttons of `RecipeDetailsScreen`). Shadow colour everywhere = `colors.shadow`.
 - Cleanup: `colors.activeBadgeBG` → `colors.brand` (8 uses) and `colors.mainBtn` → `colors.textMuted` (3 uses), same values in both themes; both keys deleted from `ThemeColors` and both palettes.
@@ -41,7 +48,7 @@ The three grep lines are the expected exceptions. (The grep does not match the i
 - Not pushed, no build, `app.json` untouched. `TASKS.md` has no entry for this stage, so nothing was ticked. CLAUDE.md "Current status" does not mention `design/tokens` yet — text proposed in the chat, not edited.
 
 **Open questions**
-1. Add Recipe: the step number circle (now 20) keeps `marginTop: spacing.s` as the inventory says, and sits about 6 pt above the first text line of its field (`09-add-recipe-dark-bottom.png`). At 28 it was centred on that line. `(sizes.input - sizes.stepNumber) / 2` (14) centres it again, the same way the remove button is centred. Not changed without Vlad's yes.
+1. (Resolved 14 Dec 2026: centred, see the entry above.) Add Recipe: the step number circle (now 20) keeps `marginTop: spacing.s` as the inventory says, and sits about 6 pt above the first text line of its field (`09-add-recipe-dark-bottom.png`). At 28 it was centred on that line. `(sizes.input - sizes.stepNumber) / 2` (14) centres it again, the same way the remove button is centred. Not changed without Vlad's yes.
 2. Values outside the inventory with no token of that value, left as they are: tab bar icons `size={24}`, Surprise back arrow `size={24}` (the shuffle icon next to it is now 26), Add Recipe `XIcon size={16}`; Add Recipe Save `opacity: saving ? 0.6 : 1` (`opacity.disabled` is 0.5); `RecipeCard` `activeOpacity={0.9}`; press springs in `RecipeCard` and `TabNavigator` (`toValue` 0.8 / 0.85, `speed` 40, `bounciness` 8 / 12); `PhotoScrim` height `insets.top + 56`; splash timings (`MIN_VISIBLE_MS` 2200, `FADE_OUT_MS` 400, `LOGO_IN_MS` 500, `GRADIENT_SWEEP_MS` 1300, `LOGO_PULSE_MS` 800) and its opacity and scale steps; `AnimatedMartiniIcon` `pulseDuration = 2000` and scale 0.98 ↔ 1.04. Snap to a token, add a token, or keep as exceptions?
 3. `colors.description` has no use left. Delete it in Stage 3 with the other 1.1 keys?
 4. Surprise with five or six tags: the sticky photo + title card take a little over half the screen (it was more with the 380 photo). Design call for a later stage.
