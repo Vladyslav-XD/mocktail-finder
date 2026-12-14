@@ -2,6 +2,19 @@
 
 Append one entry per finished task: date · task · what changed · files · how verified.
 
+## 2026-12-14 · Photo replacement: Limeade (`assets/drinks/12704.jpg`) (Claude Code)
+Task "7. Photo replacement (one file)". Branch `design/tour-spotlight` (decision without asking: the work for the next version is on this chain and the task names no branch; it is one file, easy to cherry-pick elsewhere). Not pushed, no build.
+- Source: `~/Desktop/Mocktail Finder/Drink photos (replacements)/12704 - Limeade.jpg` (2048 × 2048, 1.75 MB) — read only; its checksum is the same before and after. Same framing as the old photo; the lime slices are now real slices instead of hollow rings.
+- New `assets/drinks/12704.jpg`: 900 × 900 baseline JPEG, quality 82, JFIF without a colour profile, 77 858 bytes (was 51 575; the 58 photos range 33–88 KB). No other photo touched; `src/data/drinkPhotos.ts` unchanged (same file name).
+- **How it was made, and one difference from the other 57.** The existing photos carry the standard (IJG/Pillow) quality-82 tables with 4:2:0 colour sampling. macOS `sips -s formatOptions 82` does not produce that — its "82" is about standard quality 94 and gave a 108 KB file — and Pillow / ImageMagick are not installed here. So: `sips -z 900 900` to a lossless PNG (resize only), then JPEG quality 82 with `jimp-compact` 0.16.1, which is already in `node_modules` (a dependency of Expo's tools; nothing installed, nothing added to `package.json`). The result has exactly the same quality-82 luminance table as the old file; the difference is colour sampling 4:4:4 instead of 4:2:0, i.e. slightly sharper colour edges and about 25 KB more. To get 4:2:0 as well it needs Pillow (a download) — see Open questions.
+- New test `src/__tests__/drinkPhotoAssets.test.ts`: one photo per catalogue drink and nothing else in the folder; every photo is a 900 × 900 baseline JPEG under 150 KB.
+- `TESTING.md` § 4: one item for the new photo.
+- Simulator (iPhone 17, iOS 26.5, Expo Go, bundler cache cleared), screenshots in `~/Desktop/mocktail-1.2.1/`: `01-limeade-home-card`, `02-limeade-recipe`, `03-limeade-share-card` (DEV "Simulate Pro" on for this one, switched off again), each `-light` and `-dark`. The new photo shows in all three; no stretching, no visible blocks. The crop is the same as with the old photo: the Home card (180 pt high) cuts the rim and the base of the glass, and on the Recipe screen the rim sits under the Dynamic Island — the glass fills most of the square frame.
+- **Open question:** keep 4:4:4, or re-encode with Pillow for 4:2:0 like the other 57 (needs Vlad's ok to install Pillow in a scratch folder)? No visible difference expected.
+- Files: `assets/drinks/12704.jpg`, `src/__tests__/drinkPhotoAssets.test.ts` (new), `TESTING.md`, `STATUS.md`.
+- Verified: `npx tsc --noEmit` clean; `npx jest` 204/204 in 23 suites.
+- **On `release/1.2.1`:** cherry-picked from `ddab33c` (`design/tour-spotlight`) on 14 Dec 2026, as Vlad decided — the photo belongs to 1.2.1. The open question above is closed: the photo stays as it is (4:4:4, 78 KB), no Pillow. `STATUS.md` conflicted (both entries kept); on this branch `npx tsc --noEmit` is clean and `npx jest` is 157/157 in 18 suites.
+
 ## 2026-12-14 · 1.2.1 started: branch and version (Claude Code)
 - Branch `release/1.2.1` created off `main` at `8d0bb00` (1.2.0 build 8, the closed 1.2). `expo.version` in `app.json`: 1.2.0 → **1.2.1** (Vlad's ok on 14 Dec 2026). The build number still comes from EAS (`appVersionSource: remote`); nothing else carries the version.
 - Not pushed and no build: Vlad said "no build and no push until I say so" for this branch, so the standing push rule is on hold here.
@@ -9,6 +22,7 @@ Append one entry per finished task: date · task · what changed · files · how
 - This branch does not contain the design work (`design/tokens`, `design/tour-spotlight`); those branches stay as they are.
 - Files: `app.json`, `STATUS.md`.
 - Verified: `npx tsc --noEmit` clean; `npx jest` 155/155 in 17 suites.
+
 
 ## 2026-12-14 · 1.2 is live — release closed (Claude Code)
 - **1.2.0 (build 8) released on the App Store on 12 November 2026:** https://apps.apple.com/app/id6811610325
