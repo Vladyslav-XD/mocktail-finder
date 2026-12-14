@@ -2,6 +2,27 @@
 
 Append one entry per finished task: date · task · what changed · files · how verified.
 
+## 2026-12-14 · 1.2.1: pre-upload screenshots, smallest and largest phone (Claude Code)
+Vlad's yes ("Так, зроби знімки"). Screenshots only; no code change, build 9 is still not uploaded.
+- **Devices (simulators, iOS 26.5, Expo Go):** iPhone SE (3rd generation), 375 × 667 pt — the smallest; iPhone 17 Pro Max, 440 × 956 pt — the largest. Light and dark, en and uk.
+- **Where:** `~/Desktop/mocktail-1.2.1/iphone-se/` and `~/Desktop/mocktail-1.2.1/iphone-17-pro-max/`, 30 files each. Names: `<lang>-<n>-<screen>-<light|dark>.png` — `1-home` (collections row with the lock pills and the "Everything · price" link), `2-collection-sheet` (Evening Classics, both buy buttons), `3-limeade-card`, `4-limeade-recipe`, `5-my-bar` (locked card with "Get Pro · price"), `6-about-tips` (the three tip cards), `7-paywall`, `8-share-card` (en only; needs "Simulate Pro").
+- **How:** Expo Go has no store, so the prices were mocked with a temporary patch in `PurchasesContext.tsx` ("19,99 USD", "1 999,00 RSD", "€4.99" on the tips; the same strings on the packs, "1 999,00 RSD" on Pro and Everything), and the tour and hints were switched off with a temporary patch in `OnboardingContext.tsx`. Both patches were removed with `git checkout` before this commit (`grep -rn "TMP-" src` → nothing; clean tree). "Simulate Pro" was switched on only for the share card and off again.
+- **What the screenshots show (both phones, both languages, both themes):**
+  - Tip cards: every price on one line, centred, the three cards the same height. "1 999,00 RSD" is drawn smaller than "19,99 USD" and "€4.99" (shrink-to-fit), on the Pro Max as well as on the SE.
+  - Buy buttons: "Get Pro · 1 999,00 RSD" (About, My Bar, Paywall), "Everything · 1 999,00 RSD" (Paywall, collection sheet), "Unlock collection · 1 999,00 RSD" / "Відкрити колекцію · 1 999,00 RSD" (collection sheet) — the whole price is visible, nothing clipped, also at 375 pt.
+  - Home: the lock pills and the "Everything · price" link fit.
+  - Limeade: the new photo on the Home card, the Recipe screen and the share card.
+- **Seen, not changed (not from 1.2.1):**
+  - uk, both phones: the collection title "Січень без алкоголю" takes two lines, so its subtitle sits one line lower than the neighbours' (already in Open questions of the price-fix entry).
+  - The Limeade glass fills almost the whole square, so the Home card crops its rim and base (as noted in the photo entry).
+  - Share card preview: the recipe screen shows through the dark backdrop, and on the Pro Max the "1080 × 1350" caption lies over the dimmed "Add to Favourites" button behind it.
+  - Pro Max, uk, About: the footnote under the tip cards starts just above the bottom edge and needs a small scroll; the cards themselves are fully visible.
+- **Simulator state:** the iPhone 17 Pro Max simulator already had app data (Language English, Theme Dark) — both were put back; on the iPhone SE Language Українська and Theme Light were put back. Both simulators were shut down; the dev server was stopped.
+- **Not covered by screenshots:** real StoreKit prices, the largest Dynamic Type size, the "thanks" pill on a tip card, the camera. These stay for the phone: `TESTING.md` § 4 and § 7.
+- **Next:** Vlad looks at the screenshots; `eas submit` only after his "upload".
+- Files: `STATUS.md`. No code change.
+- Verified: `npx tsc --noEmit` clean; `npx jest` 170/170 in 19 suites; every light/dark pair differs (mean brightness), except the share card, whose preview is dark in both themes by design.
+
 ## 2026-12-14 · 1.2.1 build 9 — built, not uploaded (Claude Code)
 - Vlad's ok in the chat ("роби білд"). `npx eas-cli@latest build --platform ios --profile production --non-interactive`: **finished**, version **1.2.1**, build number **9** (EAS incremented it from 8), commit `e75e1d4` (`release/1.2.1`, the same commit as on GitHub), profile production, distribution store. Build: https://expo.dev/accounts/filon-experience-design/projects/mocktail-finder/builds/d268d0f6-5b98-4d3c-a001-edf5b2be76c4
 - Before the build: clean tree; `npx tsc --noEmit` clean; `npx jest` 170/170 in 19 suites; `npx expo export --platform ios` bundled without errors; the last EAS build was 1.2.0 (8).
