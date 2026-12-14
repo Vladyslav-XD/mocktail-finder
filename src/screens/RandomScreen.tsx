@@ -113,7 +113,7 @@ export const RandomScreen = () => {
           <PhotoScrim />
           <View style={{ position: 'absolute', top: insets.top + spacing.s, left: spacing.l, right: spacing.l, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
             <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('a11yBack')} style={[styles.shuffleButton, { backgroundColor: colors.surface, shadowColor: colors.shadow }]} activeOpacity={opacity.pressed} onPress={handleBack}>
-              <ArrowLeftIcon size={24} color={colors.title} />
+              <ArrowLeftIcon size={sizes.icon.back} color={colors.title} />
             </TouchableOpacity>
             <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('a11yShuffle')} style={[styles.shuffleButton, { backgroundColor: colors.brand, shadowColor: colors.shadow }]} activeOpacity={opacity.pressed} onPress={() => pickRandomRecipe()}>
               <ShuffleIcon size={sizes.icon.xxl} color={colors.onBrand} />

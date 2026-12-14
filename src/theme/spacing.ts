@@ -81,7 +81,11 @@ export const sizes = {
   hairline: 1,
   outline: 1.5,
   coachRing: 3,
-  icon: { xs: 12, s: 14, m: 18, l: 20, xl: 22, xxl: 26 },
+  /**
+   * Icon sizes. The letter steps are the 1.2 scale; `tab`, `back` and `remove` are named by
+   * role and keep the 1.1 sizes: tab bar icons, the back arrow on a photo, the × on a row.
+   */
+  icon: { xs: 12, s: 14, m: 18, l: 20, xl: 22, xxl: 26, tab: 24, back: 24, remove: 16 },
   /** Icon stroke weights: outline icons, and bold marks (ticks, ×) at small sizes. */
   stroke: { regular: 2, bold: 3 },
   /** Gap kept between a sheet's top edge and the top of the screen. */
@@ -94,6 +98,8 @@ export const sizes = {
   listBottomInset: 100,
   /** Surprise: the title card is pulled up over the photo by this much. */
   titleCardOverlap: 40,
+  /** `PhotoScrim`: the dark fade runs this far below the status bar. */
+  scrimFade: 56,
 };
 
 /** Opacity steps. */

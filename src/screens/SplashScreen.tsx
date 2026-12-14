@@ -4,14 +4,14 @@ import { View, StyleSheet, Animated, Easing, Dimensions } from 'react-native';
 const { width } = Dimensions.get('window');
 import { LinearGradient } from 'expo-linear-gradient';
 import { AnimatedMartiniIcon } from '../components/AnimatedMartiniIcon';
-import { lightColors, sizes } from '../theme';
+import { duration, lightColors, sizes } from '../theme';
 
 // The splash is theme-independent and runs before the saved theme is loaded (it sits
 // outside ThemeProvider), so it reads the light palette directly, not useTheme().
 const colors = lightColors;
 
 interface SplashScreenProps {
-  /** when true the splash fades out (after MIN_VISIBLE_MS) and calls onFinish */
+  /** when true the splash fades out (after duration.splashMinVisible) and calls onFinish */
   ready: boolean;
   onFinish: () => void;
 }
@@ -19,13 +19,9 @@ interface SplashScreenProps {
 /**
  * Keep the brand moment short: the native splash has already been shown before this.
  * The motion below is timed so that a full gradient sweep and several logo pulses
- * are visible within MIN_VISIBLE_MS — slower cycles read as a static screen.
+ * are visible within duration.splashMinVisible — slower cycles read as a static screen.
+ * The timings are the duration.splash* tokens.
  */
-const MIN_VISIBLE_MS = 2200;
-const FADE_OUT_MS = 400;
-const LOGO_IN_MS = 500;
-const GRADIENT_SWEEP_MS = 1300; // one direction; a full there-and-back pass ≈ 2.6 s
-const LOGO_PULSE_MS = 800; // one direction; full breath ≈ 1.6 s
 
 export const SplashScreen = ({ ready, onFinish }: SplashScreenProps) => {
   const logoScale = useRef(new Animated.Value(0.8)).current;
@@ -38,13 +34,13 @@ export const SplashScreen = ({ ready, onFinish }: SplashScreenProps) => {
     Animated.parallel([
       Animated.timing(logoOpacity, {
         toValue: 1,
-        duration: LOGO_IN_MS,
+        duration: duration.splashLogoIn,
         easing: Easing.out(Easing.cubic),
         useNativeDriver: true,
       }),
       Animated.timing(logoScale, {
         toValue: 1,
-        duration: LOGO_IN_MS,
+        duration: duration.splashLogoIn,
         easing: Easing.out(Easing.cubic),
         useNativeDriver: true,
       }),
@@ -56,13 +52,13 @@ export const SplashScreen = ({ ready, onFinish }: SplashScreenProps) => {
         Animated.parallel([
           Animated.timing(gradientOpacity, {
             toValue: 0.85,
-            duration: GRADIENT_SWEEP_MS,
+            duration: duration.splashSweep,
             easing: Easing.inOut(Easing.sin),
             useNativeDriver: true,
           }),
           Animated.timing(gradientTranslateX, {
             toValue: 0,
-            duration: GRADIENT_SWEEP_MS,
+            duration: duration.splashSweep,
             easing: Easing.inOut(Easing.ease),
             useNativeDriver: true,
           }),
@@ -70,13 +66,13 @@ export const SplashScreen = ({ ready, onFinish }: SplashScreenProps) => {
         Animated.parallel([
           Animated.timing(gradientOpacity, {
             toValue: 0.35,
-            duration: GRADIENT_SWEEP_MS,
+            duration: duration.splashSweep,
             easing: Easing.inOut(Easing.sin),
             useNativeDriver: true,
           }),
           Animated.timing(gradientTranslateX, {
             toValue: -width * 0.5,
-            duration: GRADIENT_SWEEP_MS,
+            duration: duration.splashSweep,
             easing: Easing.inOut(Easing.ease),
             useNativeDriver: true,
           }),
@@ -89,7 +85,7 @@ export const SplashScreen = ({ ready, onFinish }: SplashScreenProps) => {
 
   const [minTimeElapsed, setMinTimeElapsed] = useState(false);
   useEffect(() => {
-    const t = setTimeout(() => setMinTimeElapsed(true), MIN_VISIBLE_MS);
+    const t = setTimeout(() => setMinTimeElapsed(true), duration.splashMinVisible);
     return () => clearTimeout(t);
   }, []);
 
@@ -99,7 +95,7 @@ export const SplashScreen = ({ ready, onFinish }: SplashScreenProps) => {
     finished.current = true;
     Animated.timing(screenOpacity, {
       toValue: 0,
-      duration: FADE_OUT_MS,
+      duration: duration.splashFadeOut,
       easing: Easing.in(Easing.ease),
       useNativeDriver: true,
     }).start(({ finished: done }) => {
@@ -145,7 +141,7 @@ export const SplashScreen = ({ ready, onFinish }: SplashScreenProps) => {
             },
           ]}
         >
-          <AnimatedMartiniIcon size={sizes.splashLogo} color={colors.onGradient} pulseDuration={LOGO_PULSE_MS} />
+          <AnimatedMartiniIcon size={sizes.splashLogo} color={colors.onGradient} pulseDuration={duration.splashLogoPulse} />
         </Animated.View>
       </View>
     </Animated.View>

@@ -365,7 +365,7 @@ export const AddRecipeScreen = () => {
                 accessibilityRole="button"
                 accessibilityLabel={t('a11yRemove', { name: ing.name.trim() || t('ingredient') })}
               >
-                <XIcon size={16} color={colors.title} />
+                <XIcon size={sizes.icon.remove} color={colors.title} />
               </TouchableOpacity>
             </View>
           ))}
@@ -400,7 +400,7 @@ export const AddRecipeScreen = () => {
                 accessibilityRole="button"
                 accessibilityLabel={t('a11yRemove', { name: `${t('step')} ${index + 1}` })}
               >
-                <XIcon size={16} color={colors.title} />
+                <XIcon size={sizes.icon.remove} color={colors.title} />
               </TouchableOpacity>
             </View>
           ))}
@@ -416,7 +416,7 @@ export const AddRecipeScreen = () => {
         <Text style={[type.caption, styles.help, { color: colors.subtitle }]}>{t('arHelp')}</Text>
 
         <TouchableOpacity
-          style={[styles.saveButton, { backgroundColor: colors.brand, opacity: saving ? 0.6 : 1 }]}
+          style={[styles.saveButton, { backgroundColor: colors.brand, opacity: saving ? opacity.disabled : 1 }]}
           onPress={handleSaveRecipe}
           activeOpacity={opacity.pressed}
           disabled={saving}

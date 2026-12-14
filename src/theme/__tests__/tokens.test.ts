@@ -1,6 +1,6 @@
 import { darkColors, lightColors } from '../colors';
-import { duration } from '../motion';
-import { shadows, sizes } from '../spacing';
+import { duration, spring } from '../motion';
+import { opacity, shadows, sizes } from '../spacing';
 
 /**
  * Design-system Stage 1: the tokens added so that no raw value is left in UI code.
@@ -55,5 +55,38 @@ describe('Stage 1 shadow and motion tokens', () => {
 
   it('the card photo fades in over 400 ms', () => {
     expect(duration.cardFade).toBe(400);
+  });
+});
+
+describe('Stage 1 follow-up tokens (values that had no token)', () => {
+  it('press springs keep the 1.1 feel', () => {
+    expect(spring.press.tab).toEqual({ scale: 0.85, speed: 40, bounciness: 8 });
+    expect(spring.press.favourite).toEqual({ scale: 0.8, speed: 40, bounciness: 12 });
+  });
+
+  it('splash timings are the 1.1 ones', () => {
+    expect(duration.splashMinVisible).toBe(2200);
+    expect(duration.splashFadeOut).toBe(400);
+    expect(duration.splashLogoIn).toBe(500);
+    expect(duration.splashSweep).toBe(1300);
+    expect(duration.splashLogoPulse).toBe(800);
+  });
+
+  it('the splash shows a full sheen pass and a full logo breath before it may fade', () => {
+    expect(duration.splashMinVisible).toBeGreaterThanOrEqual(duration.splashSweep);
+    expect(duration.splashMinVisible).toBeGreaterThanOrEqual(2 * duration.splashLogoPulse);
+  });
+
+  it('icon sizes named by role keep the 1.1 sizes, the letter scale is untouched', () => {
+    expect(sizes.icon).toEqual({ xs: 12, s: 14, m: 18, l: 20, xl: 22, xxl: 26, tab: 24, back: 24, remove: 16 });
+  });
+
+  it('the photo scrim fades 56 pt below the status bar', () => {
+    expect(sizes.scrimFade).toBe(56);
+  });
+
+  it('pressed and disabled are the only dimming steps a control uses', () => {
+    expect(opacity.pressed).toBe(0.8);
+    expect(opacity.disabled).toBe(0.5);
   });
 });

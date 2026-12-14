@@ -2,7 +2,7 @@ import React, { useRef, useCallback } from 'react';
 import { View, Text, StyleSheet, Animated, TouchableOpacity, Dimensions, ImageSourcePropType } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { HeartIcon } from './icons';
-import { duration, radius, shadows, sizes, spacing, type } from '../theme';
+import { duration, opacity, radius, shadows, sizes, spacing, spring, type } from '../theme';
 import { useTheme } from '../context/ThemeContext';
 
 interface RecipeCardProps {
@@ -20,26 +20,26 @@ interface RecipeCardProps {
 const RecipeCardComponent = ({ title, subtitle, subtitleColor, imageUrl, isFavorite, onFavoritePress, onPress }: RecipeCardProps) => {
   const { colors } = useTheme();
 
-  const opacity = useRef(new Animated.Value(0)).current;
+  const photoOpacity = useRef(new Animated.Value(0)).current;
   const favScale = useRef(new Animated.Value(1)).current;
 
   useFocusEffect(
     useCallback(() => {
-      opacity.setValue(0);
-      Animated.timing(opacity, {
+      photoOpacity.setValue(0);
+      Animated.timing(photoOpacity, {
         toValue: 1,
         duration: duration.cardFade,
         useNativeDriver: true,
       }).start();
-    }, [opacity])
+    }, [photoOpacity])
   );
 
   const handleFavPressIn = () => {
     Animated.spring(favScale, {
-      toValue: 0.8,
+      toValue: spring.press.favourite.scale,
       useNativeDriver: true,
-      speed: 40,
-      bounciness: 12,
+      speed: spring.press.favourite.speed,
+      bounciness: spring.press.favourite.bounciness,
     }).start();
   };
 
@@ -47,16 +47,16 @@ const RecipeCardComponent = ({ title, subtitle, subtitleColor, imageUrl, isFavor
     Animated.spring(favScale, {
       toValue: 1,
       useNativeDriver: true,
-      speed: 40,
-      bounciness: 12,
+      speed: spring.press.favourite.speed,
+      bounciness: spring.press.favourite.bounciness,
     }).start();
   };
 
   return (
-    <TouchableOpacity style={[styles.container, { backgroundColor: colors.surface, borderColor: colors.badgeBorder }]} onPress={onPress} activeOpacity={0.9}>
+    <TouchableOpacity style={[styles.container, { backgroundColor: colors.surface, borderColor: colors.badgeBorder }]} onPress={onPress} activeOpacity={opacity.pressed}>
       <Animated.Image 
         source={imageUrl}
-        style={[styles.image, { opacity }]} 
+        style={[styles.image, { opacity: photoOpacity }]} 
       />
       <Animated.View style={[styles.favoriteButton, { backgroundColor: colors.badgeBG, shadowColor: colors.shadow, transform: [{ scale: favScale }] }]}>
         <TouchableOpacity 

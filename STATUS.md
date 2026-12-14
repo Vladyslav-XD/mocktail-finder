@@ -2,6 +2,42 @@
 
 Append one entry per finished task: date · task · what changed · files · how verified.
 
+## 2026-12-14 · Design system Stage 1, follow-up — tokens for the values that had none (Claude Code)
+Vlad's answers (14 Dec 2026) to the open questions of commit 5/5.
+- **Dimming (visual, approved):** Add Recipe "Save Recipe" while saving 0.6 → `opacity.disabled` (0.5); `RecipeCard` press 0.9 → `opacity.pressed` (0.8).
+- **Press springs, exact values:** new `spring` in `motion.ts`. The code had two different springs, so `spring.press` has two variants: `spring.press.tab` (scale 0.85, speed 40, bounciness 8; tab bar buttons) and `spring.press.favourite` (scale 0.8, speed 40, bounciness 12; the heart on a recipe card).
+- **Splash timings, exact values:** `duration.splashMinVisible` 2200, `splashFadeOut` 400, `splashLogoIn` 500, `splashSweep` 1300, `splashLogoPulse` 800; the `*_MS` constants in `SplashScreen.tsx` are gone.
+- **Photo scrim:** `sizes.scrimFade` 56 (`PhotoScrim` height = top inset + `sizes.scrimFade`).
+- **Icon sizes passed by a screen or a component, named by role, exact values:** `sizes.icon.tab` 24 (the four tab bar icons), `sizes.icon.back` 24 (Surprise back arrow), `sizes.icon.remove` 16 (the × on Add Recipe ingredient and step rows). The letter scale `xs`…`xxl` is untouched. Default `size` / `strokeWidth` props and SVG stroke widths inside `src/components/icons/` stay exceptions.
+- `RecipeCard`: the local fade value `opacity` is now `photoOpacity` (it hid the `opacity` token).
+- Guard: `noRawValues.test.ts` has a second check for what the task's grep does not see: `size={n}` / `strokeWidth={n}` outside `components/icons`, `activeOpacity={0.x}`, `opacity: … 0.x`, `speed:` / `bounciness:` numbers, `*_MS = n`. Checked that it fails on a throwaway file with each of them (file removed). `tokens.test.ts` pins every new token.
+- `CLAUDE.md` → Current status: the `design/tokens` line added (Vlad's ok, 14 Dec 2026).
+- Decisions recorded, no code change: `colors.description` stays until Stage 3 (it goes together with its Figma variable); Surprise with 5–6 tags stays an open design item.
+- Files: `src/theme/motion.ts`, `src/theme/spacing.ts`, `src/theme/__tests__/tokens.test.ts`, `src/__tests__/noRawValues.test.ts`, `src/components/PhotoScrim.tsx`, `src/components/RecipeCard.tsx`, `src/navigation/TabNavigator.tsx`, `src/screens/AddRecipeScreen.tsx`, `src/screens/RandomScreen.tsx`, `src/screens/SplashScreen.tsx`, `TESTING.md` (§ 11), `CLAUDE.md`, `STATUS.md`.
+
+**Verify**
+```
+$ npx tsc --noEmit
+(no output)
+$ npx jest
+Test Suites: 20 passed, 20 total
+Tests:       179 passed, 179 total
+$ grep -rEn "<the Stage 1 pattern, the same command as in the 5/5 entry below>" src --include=*.ts --include=*.tsx | grep -v "^src/theme/" | grep -v __tests__
+src/navigation/StackNavigator.tsx:21:          elevation: 0,
+src/navigation/StackNavigator.tsx:22:          shadowOpacity: 0,
+src/components/ShareCard.tsx:52:            style={{ fontSize: s(M.tags.fontSize), lineHeight: s(M.tags.lineHeight), marginTop: s(M.tags.marginTop), color: K.tags, fontWeight: '500' }}
+$ grep -rEn "\b(size|strokeWidth)=\{[0-9]|activeOpacity=\{0?\.[0-9]|\bopacity:[^,}]*\b0?\.[0-9]|\b(speed|bounciness):\s*[0-9]|_MS\s*=\s*[0-9]" src --include=*.ts --include=*.tsx | grep -v "^src/theme/" | grep -v __tests__ | grep -v "^src/components/icons/"
+(no output)
+```
+- Simulator (iPhone 17, iOS 26.5, Expo Go, light): fresh start with a clean bundler cache — splash (gradient, sheen, logo) → Home; tab bar icons, a recipe card, Surprise (back arrow, scrim over the photo) and Add Recipe (× buttons) render as before, no errors in the Metro log. Springs, the pressed dimming and the saving state are not visible in a still screenshot: TESTING.md § 11.
+- Backup: `design/tokens` pushed to `origin` as a new branch after this commit (Vlad's one-off ok; the push rule in CLAUDE.md is unchanged). Not merged into `release/1.2`, no build.
+
+**Open questions**
+1. Design item (kept): Surprise with five or six tags — the sticky photo + title card take a little over half the screen.
+2. Two press springs: `spring.press.tab` and `spring.press.favourite` differ (0.85 / 8 against 0.8 / 12). Kept exact, as asked. One spring for both in a later stage?
+3. Still raw, not covered by the answers: the splash keyframes (logo scale 0.8 → 1, sheen opacity 0.35 ↔ 0.85, sheen travel of half a screen width); `AnimatedMartiniIcon` default `pulseDuration = 2000` (not used now: the header switches the pulse off, the splash passes its own) and its scale 0.98 ↔ 1.04; in 1.2 components `TipCard` `WAVE_OFFSET` 0 / 350 / 700 ms and `HOP`, `CheckRow` swipe `friction={2}`. Tokens, or exceptions?
+4. Seen while checking, not from this change (`App.tsx` is as on `release/1.2`): after the splash fades out there is a white frame before Home appears — the splash fades to transparent over a white root and the app mounts only then. Worth a look in a later stage (dark theme especially).
+
 ## 2026-12-14 · Design system Stage 1, follow-up — Add Recipe step circle centred (Claude Code)
 - Vlad's answer to open question 1 below ("Так, відцентруй"): the step number circle is centred on the first line of its field again. `stepCircle.marginTop`: `spacing.s` (8) → `(sizes.input - sizes.stepNumber) / 2` (14), the same rule as the remove button beside it.
 - New test `src/__tests__/addRecipeStepRow.test.ts`: the first text line of a field is centred in `sizes.input` (hairline + `spacing.sm` + half of `type.body.lineHeight` = 24), and the circle and the remove button are both centred on it.
@@ -49,9 +85,9 @@ The three grep lines are the expected exceptions. (The grep does not match the i
 
 **Open questions**
 1. (Resolved 14 Dec 2026: centred, see the entry above.) Add Recipe: the step number circle (now 20) keeps `marginTop: spacing.s` as the inventory says, and sits about 6 pt above the first text line of its field (`09-add-recipe-dark-bottom.png`). At 28 it was centred on that line. `(sizes.input - sizes.stepNumber) / 2` (14) centres it again, the same way the remove button is centred. Not changed without Vlad's yes.
-2. Values outside the inventory with no token of that value, left as they are: tab bar icons `size={24}`, Surprise back arrow `size={24}` (the shuffle icon next to it is now 26), Add Recipe `XIcon size={16}`; Add Recipe Save `opacity: saving ? 0.6 : 1` (`opacity.disabled` is 0.5); `RecipeCard` `activeOpacity={0.9}`; press springs in `RecipeCard` and `TabNavigator` (`toValue` 0.8 / 0.85, `speed` 40, `bounciness` 8 / 12); `PhotoScrim` height `insets.top + 56`; splash timings (`MIN_VISIBLE_MS` 2200, `FADE_OUT_MS` 400, `LOGO_IN_MS` 500, `GRADIENT_SWEEP_MS` 1300, `LOGO_PULSE_MS` 800) and its opacity and scale steps; `AnimatedMartiniIcon` `pulseDuration = 2000` and scale 0.98 ↔ 1.04. Snap to a token, add a token, or keep as exceptions?
-3. `colors.description` has no use left. Delete it in Stage 3 with the other 1.1 keys?
-4. Surprise with five or six tags: the sticky photo + title card take a little over half the screen (it was more with the 380 photo). Design call for a later stage.
+2. (Resolved 14 Dec 2026: tokens added, see the follow-up entry above.) Values outside the inventory with no token of that value, left as they are: tab bar icons `size={24}`, Surprise back arrow `size={24}` (the shuffle icon next to it is now 26), Add Recipe `XIcon size={16}`; Add Recipe Save `opacity: saving ? 0.6 : 1` (`opacity.disabled` is 0.5); `RecipeCard` `activeOpacity={0.9}`; press springs in `RecipeCard` and `TabNavigator` (`toValue` 0.8 / 0.85, `speed` 40, `bounciness` 8 / 12); `PhotoScrim` height `insets.top + 56`; splash timings (`MIN_VISIBLE_MS` 2200, `FADE_OUT_MS` 400, `LOGO_IN_MS` 500, `GRADIENT_SWEEP_MS` 1300, `LOGO_PULSE_MS` 800) and its opacity and scale steps; `AnimatedMartiniIcon` `pulseDuration = 2000` and scale 0.98 ↔ 1.04. Snap to a token, add a token, or keep as exceptions?
+3. (Answered 14 Dec 2026: it stays until Stage 3 and goes together with its Figma variable.) `colors.description` has no use left. Delete it in Stage 3 with the other 1.1 keys?
+4. (Answered 14 Dec 2026: no change now, kept as a design item.) Surprise with five or six tags: the sticky photo + title card take a little over half the screen (it was more with the 380 photo). Design call for a later stage.
 
 ## 2026-12-10 · Design system Stage 1, commit 4/5 — spacing and sizes (Claude Code)
 - New in `spacing.ts` → `sizes`: `cardPhoto` 180, `tabBar` 80, `listBottomInset` 100, `titleCardOverlap` 40, `splashLogo` 100 (values pinned in `tokens.test.ts`).

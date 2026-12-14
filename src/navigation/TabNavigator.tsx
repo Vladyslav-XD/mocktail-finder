@@ -12,7 +12,7 @@ import { SCREENS } from '../constants/screens';
 import { useTheme } from '../context/ThemeContext';
 import { useLanguage } from '../context/LanguageContext';
 import { HomeIcon, HeartIcon, AddRecipeIcon } from '../components/icons';
-import { sizes, spacing, type } from '../theme';
+import { sizes, spacing, spring, type } from '../theme';
 
 const Tab = createBottomTabNavigator();
 
@@ -21,10 +21,10 @@ const TabBarButton = (props: any) => {
 
   const handlePressIn = (e: any) => {
     Animated.spring(scale, {
-      toValue: 0.85,
+      toValue: spring.press.tab.scale,
       useNativeDriver: true,
-      speed: 40,
-      bounciness: 8,
+      speed: spring.press.tab.speed,
+      bounciness: spring.press.tab.bounciness,
     }).start();
     props.onPressIn?.(e);
   };
@@ -33,8 +33,8 @@ const TabBarButton = (props: any) => {
     Animated.spring(scale, {
       toValue: 1,
       useNativeDriver: true,
-      speed: 40,
-      bounciness: 8,
+      speed: spring.press.tab.speed,
+      bounciness: spring.press.tab.bounciness,
     }).start();
     props.onPressOut?.(e);
   };
@@ -82,7 +82,7 @@ export const TabNavigator = () => {
         options={{
           tabBarLabel: t('tabHome'),
           tabBarIcon: ({ color, focused }) => (
-            <HomeIcon size={24} color={color} focused={focused} />
+            <HomeIcon size={sizes.icon.tab} color={color} focused={focused} />
           )
         }}
       />
@@ -92,7 +92,7 @@ export const TabNavigator = () => {
         options={{
           tabBarLabel: t('tabFav'),
           tabBarIcon: ({ color, focused }) => (
-            <HeartIcon size={24} color={color} focused={focused} />
+            <HeartIcon size={sizes.icon.tab} color={color} focused={focused} />
           )
         }}
       />
@@ -103,7 +103,7 @@ export const TabNavigator = () => {
         component={MyBarScreen}
         options={{
           tabBarLabel: t('tabKitchen'),
-          tabBarIcon: ({ color }) => <GlassIcon size={24} color={color} />,
+          tabBarIcon: ({ color }) => <GlassIcon size={sizes.icon.tab} color={color} />,
           // The tour's "What's at home?" step points at this tab.
           tabBarButton: props => (
             <CoachTarget id="bartab" style={{ flex: 1 }}>
@@ -118,7 +118,7 @@ export const TabNavigator = () => {
         options={{
           tabBarLabel: t('tabAdd'),
           tabBarIcon: ({ color, focused }) => (
-            <AddRecipeIcon size={24} color={color} focused={focused} />
+            <AddRecipeIcon size={sizes.icon.tab} color={color} focused={focused} />
           )
         }}
       />

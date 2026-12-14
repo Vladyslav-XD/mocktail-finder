@@ -19,6 +19,22 @@ const RAW_VALUE = new RegExp(
   ].join('|')
 );
 
+/**
+ * Follow-up (14 Dec 2026): values the task's grep does not see. An icon size passed by a
+ * screen or a component, a dimming step, a press spring and a timing constant are tokens
+ * too. `activeOpacity={1}` (no dimming) is not matched; an icon's own default `size` and
+ * `strokeWidth` props in `components/icons` are its geometry and stay.
+ */
+const RAW_PROP = new RegExp(
+  [
+    '\\b(size|strokeWidth)=\\{[0-9]',
+    'activeOpacity=\\{0?\\.[0-9]',
+    '\\bopacity:[^,}]*\\b0?\\.[0-9]',
+    '\\b(speed|bounciness):\\s*[0-9]',
+    '_MS\\s*=\\s*[0-9]',
+  ].join('|')
+);
+
 /** The Stage 1 exceptions (STATUS.md): a file and the text its line must contain. */
 const ALLOWED: [file: string, text: string][] = [
   // Switches the native stack header shadow off.
@@ -58,6 +74,21 @@ describe('no raw design values outside src/theme', () => {
           if (!RAW_VALUE.test(line)) return;
           if (ALLOWED.some(([f, text]) => f === rel && line.includes(text))) return;
           found.push(`${rel}:${i + 1}: ${line.trim()}`);
+        });
+    }
+    expect(found).toEqual([]);
+  });
+
+  it('passes no raw icon size, dimming step, press spring or timing constant', () => {
+    const found: string[] = [];
+    for (const file of files) {
+      const rel = path.relative(SRC, file).split(path.sep).join('/');
+      // An icon file draws its own glyph: sizes and stroke widths there are its geometry.
+      if (rel.startsWith('components/icons/')) continue;
+      fs.readFileSync(file, 'utf8')
+        .split('\n')
+        .forEach((line, i) => {
+          if (RAW_PROP.test(line)) found.push(`${rel}:${i + 1}: ${line.trim()}`);
         });
     }
     expect(found).toEqual([]);
