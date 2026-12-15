@@ -91,3 +91,9 @@ The 1.2 queue above is closed. Branch `release/1.2.1`, off `main` at `8d0bb00`. 
 - [ ] 4. **Phone check — long price in the tip cards** (Vlad, on a real iPhone; `TESTING.md` § 7, first item). Needs a TestFlight build and a sandbox region with a long price (e.g. "19,99 USD", Serbian "1 999,00 RSD"). Expected: every price on one line, centred, whole — no wrap, no "…"; a longer price a little smaller; three cards of one height, also after a tip (the "Cheers!" / «Будьмо!» pill); light and dark, en and uk; the smallest iPhone too.
 
 - [ ] 5. **Phone check — long price on the buy buttons** (Vlad, on a real iPhone; `TESTING.md` § 7, second item). Same region: Paywall ("Get Pro · price", "Everything · price"), collection sheet ("Unlock collection · price"), My Bar, About, Home ("Everything · price" beside "Collections", the lock pills on the collections). Expected: the price whole, on one line, inside the button; on the smallest iPhone a long label gets a little smaller instead of being cut.
+
+## Backlog — later releases (not 1.2.1)
+
+Not part of the 1.2.1 queue. Move an item into the next release's section when that release starts.
+
+- [ ] **iOS 27 SDK.** Before April 2027: builds must use the iOS 27 SDK (Xcode 27 or later). Apple notice ITMS-90725, received 14 Dec 2026 for 1.2.1 build 9, which was built with the iOS 26.0 SDK. Check the Expo documentation for which EAS build image and Expo SDK version provide it.

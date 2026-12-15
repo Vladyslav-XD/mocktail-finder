@@ -2,6 +2,13 @@
 
 Append one entry per finished task: date · task · what changed · files · how verified.
 
+## 2026-12-15 · TASKS.md: backlog item — iOS 27 SDK before April 2027 (Claude Code)
+- Vlad's request. Apple sent notice ITMS-90725 on 14 Dec 2026 for 1.2.1 build 9 (built with the iOS 26.0 SDK): from April 2027 builds must use the iOS 27 SDK (Xcode 27 or later). It is a notice about future uploads; nothing changes for 1.2.1.
+- `TASKS.md`: new section "Backlog — later releases (not 1.2.1)" at the end of the file (the branch had no backlog section) with this one item, in Vlad's words.
+- **Not done, on purpose:** no code or config change; the Expo documentation (which EAS build image and Expo SDK version give the iOS 27 SDK) was not checked yet — that is the task itself.
+- Files: `TASKS.md`, `STATUS.md`.
+- Verified: `npx tsc --noEmit` clean; `npx jest` 170/170 in 19 suites.
+
 ## 2026-12-14 · 1.2.1 build 9 — uploaded to App Store Connect / TestFlight (Claude Code)
 - Vlad's ok in the chat ("Upload"), after the pre-upload screenshots (entry below).
 - `npx eas-cli@latest submit --platform ios --id d268d0f6-… --non-interactive`: **uploaded** (exit code 0, "Your binary has been successfully uploaded to App Store Connect"). Build 1.2.1 (9), commit `e75e1d4`; `ascAppId` and the API key came from `eas.json` and Expo's servers, no login was asked. The command took more than 10 minutes (waiting on Expo's submission queue).
